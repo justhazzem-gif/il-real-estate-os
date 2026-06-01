@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IL Real Estate OS</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#0A3D62;--pl:#1A5F9E;--ok:#22C55E;--err:#EF4444;--bg:#F1F5F9;--surf:#fff;--brd:#E2E8F0;--txt:#0F172A;--mut:#64748B;--fnt:#94A3B8;--sb:252px}
+.dark{--bg:#0F172A;--surf:#1E293B;--brd:#334155;--txt:#F8FAFC;--mut:#94A3B8;--fnt:#475569}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;background:var(--bg);color:var(--txt);font-size:13px}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:var(--brd);border-radius:9px}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.fu{animation:fu .35s ease}.fl{animation:fl 3s ease infinite}
+.app{display:flex;min-height:100vh}
+.sb{width:var(--sb);background:var(--p);color:#fff;display:flex;flex-direction:column;flex-shrink:0;height:100vh;overflow-y:auto;position:sticky;top:0;scrollbar-width:none}
+.sb::-webkit-scrollbar{display:none}
+.sb-logo{padding:16px 14px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.logo-box{width:38px;height:38px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--p);font-weight:900;font-size:16px;flex-shrink:0}
+.sb-nav{flex:1;padding:8px;display:flex;flex-direction:column;gap:1px}
+.sb-sec{font-size:9px;font-weight:700;letter-spacing:1.5px;opacity:.3;padding:9px 8px 3px;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:500;opacity:.7;border:none;background:none;color:#fff;width:100%;text-align:right;transition:.15s}
+.ni:hover{background:rgba(255,255,255,.1);opacity:1}
+.ni.act{background:rgba(255,255,255,.18);opacity:1;font-weight:700}
+.nb{margin-right:auto;background:#F59E0B;color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px}
+.sb-foot{padding:10px 8px;border-top:1px solid rgba(255,255,255,.1)}
+.sb-u{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,.07);margin-bottom:6px;cursor:pointer}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tb{height:56px;background:var(--surf);border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:40;gap:12px}
+.sw{position:relative;flex:1;max-width:360px}
+.si{width:100%;background:var(--bg);border:1px solid var(--brd);border-radius:10px;padding:7px 30px 7px 11px;font-size:13px;font-family:inherit;color:var(--txt);outline:none}
+.si:focus{border-color:var(--p)}
+.sr-box{position:absolute;top:calc(100% + 5px);right:0;left:0;background:var(--surf);border:1px solid var(--brd);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:200;overflow:hidden;max-height:300px;overflow-y:auto}
+.sr-g{padding:7px 11px 3px;font-size:10px;font-weight:700;color:var(--fnt);text-transform:uppercase}
+.sr-i{padding:8px 11px;cursor:pointer;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--brd);transition:.1s}
+.sr-i:hover{background:var(--bg)}.sr-i:last-child{border-bottom:none}
+.tb-r{display:flex;align-items:center;gap:6px}
+.tb-btn{background:none;border:none;cursor:pointer;padding:6px;border-radius:8px;color:var(--mut);transition:.15s;position:relative}
+.tb-btn:hover{background:var(--bg)}
+.tb-dot{position:absolute;top:3px;right:3px;width:8px;height:8px;background:var(--err);border-radius:50%;border:2px solid var(--surf)}
+.page{flex:1;padding:22px 24px;overflow-y:auto;animation:fu .3s ease}
+.card{background:var(--surf);border-radius:14px;border:1px solid var(--brd)}
+.ch{padding:14px 18px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:13.5px;font-weight:700}
+.cb{padding:18px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:20px}
+.sc{background:var(--surf);border-radius:12px;padding:14px;border:1px solid var(--brd);cursor:pointer;transition:.2s}
+.sc:hover{box-shadow:0 4px 12px rgba(0,0,0,.08);transform:translateY(-1px)}
+.si-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg);padding:8px 12px;font-size:10.5px;font-weight:700;color:var(--mut);text-align:right;white-space:nowrap}
+td{padding:10px 12px;font-size:12.5px;border-bottom:1px solid var(--brd);color:var(--txt);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,0,0,.012)}
+.b{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.bh{background:#FEE2E2;color:#DC2626}.bw{background:#FEF3C7;color:#D97706}.bc{background:#EFF6FF;color:#2563EB}
+.bav{background:#DCFCE7;color:#16A34A}.brj{background:#FEE2E2;color:#DC2626}
+.bpd{background:#DBEAFE;color:#1D4ED8}.big{background:#DCFCE7;color:#16A34A}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;transition:.15s;font-family:inherit}
+.bp{background:var(--p);color:#fff}.bp:hover{background:var(--pl)}
+.bs{background:var(--bg);color:var(--txt);border:1px solid var(--brd)}.bs:hover{background:var(--brd)}
+.bd{background:#FEE2E2;color:#DC2626}.bd:hover{background:#DC2626;color:#fff}
+.bok{background:#DCFCE7;color:#16A34A}.bok:hover{background:#16A34A;color:#fff}
+.bsm{padding:4px 10px;font-size:11.5px;border-radius:7px}.bic{padding:5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fl{font-size:11px;font-weight:600;color:var(--mut)}
+.fi{padding:8px 11px;border:1px solid var(--brd);border-radius:8px;font-size:13px;font-family:inherit;outline:none;transition:.15s;background:var(--surf);color:var(--txt);width:100%}
+.fi:focus{border-color:var(--p)}
+.fsel{appearance:none}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--surf);border-radius:18px;width:100%;max-width:540px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;animation:fu .2s ease}
+.ml{max-width:740px}
+.mh{padding:14px 20px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.mt{font-size:14.5px;font-weight:700}
+.mb{padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.mf{padding:12px 20px;border-top:1px solid var(--brd);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.pt{font-size:20px;font-weight:800}
+.ps{font-size:12px;color:var(--mut);margin-top:3px}
+.tabs{display:flex;gap:3px;background:var(--bg);padding:3px;border-radius:9px;margin-bottom:16px;flex-wrap:wrap;width:fit-content}
+.tab{padding:6px 14px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;background:none;font-family:inherit;color:var(--mut);transition:.15s}
+.tab.act{background:var(--surf);color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.aib{background:linear-gradient(135deg,var(--p),var(--pl));border-radius:14px;padding:18px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden}
+.aib::before{content:"IL";position:absolute;right:-6px;top:-20px;font-size:90px;font-weight:900;opacity:.06}
+.aibt{font-size:14px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.aibx{font-size:12.5px;opacity:.85;line-height:1.7}
+.aits{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.ait{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;cursor:pointer;transition:.15s}
+.ait:hover{background:rgba(255,255,255,.25)}
+.ait.al{background:rgba(239,68,68,.28);border-color:rgba(239,68,68,.35)}
+.ilc{position:fixed;bottom:20px;left:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ilbtn{width:48px;height:48px;border-radius:13px;background:var(--p);color:#fff;border:none;cursor:pointer;font-weight:900;font-size:14px;box-shadow:0 6px 18px rgba(10,61,98,.4);transition:.2s}
+.ilbtn:hover{transform:scale(1.07)}
+.ilw{width:310px;background:var(--surf);border-radius:16px;border:1px solid var(--brd);overflow:hidden;box-shadow:0 14px 42px rgba(0,0,0,.14);display:flex;flex-direction:column}
+.ilh{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between}
+.iln{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.ild{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pu 2s infinite}
+.ilms{flex:1;max-height:250px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ilm{max-width:82%;padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.6;white-space:pre-wrap}
+.ilm.ai{background:var(--bg);border-bottom-right-radius:3px;align-self:flex-start}
+.ilm.usr{background:var(--p);color:#fff;border-bottom-left-radius:3px;align-self:flex-end}
+.ilin{padding:9px;border-top:1px solid var(--brd);display:flex;gap:6px}
+.ilip{flex:1;border:1px solid var(--brd);border-radius:8px;padding:7px 10px;font-size:12px;font-family:inherit;outline:none;background:var(--surf);color:var(--txt)}
+.nd{position:absolute;top:50px;left:0;background:var(--surf);border:1px solid var(--brd);border-radius:14px;width:310px;box-shadow:0 8px 28px rgba(0,0,0,.12);z-index:200;overflow:hidden}
+.ni-i{padding:10px 14px;border-bottom:1px solid var(--brd);cursor:pointer;transition:.12s}
+.ni-i:hover{background:var(--bg)}.ni-i.unr{background:rgba(10,61,98,.04)}.ni-i:last-child{border-bottom:none}
+.lbg{min-height:100vh;background:linear-gradient(135deg,#062C47 0%,#0A3D62 55%,#1A5F9E 100%);display:flex;align-items:center;justify-content:center;padding:16px}
+.lcard{background:var(--surf);border-radius:22px;overflow:hidden;width:100%;max-width:900px;display:grid;grid-template-columns:1.1fr 1fr;box-shadow:0 28px 72px rgba(0,0,0,.38)}
+.ll{background:linear-gradient(160deg,var(--p),#031d2e);padding:40px 34px;color:#fff;display:flex;flex-direction:column;min-height:520px;overflow:hidden}
+.llogo{width:52px;height:52px;background:#fff;border-radius:15px;display:flex;align-items:center;justify-content:center;color:var(--p);font-weight:900;font-size:19px;margin-bottom:18px}
+.lr{padding:34px 30px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtn{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--brd);background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--txt);transition:.15s;text-align:right}
+.rbtn:hover{border-color:var(--p);background:rgba(10,61,98,.04);color:var(--p)}
+.ric{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.ldots{display:flex;gap:5px;padding-top:20px;margin-top:auto}
+.ldot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:.4s}
+.ldot.act{background:#fff;width:18px}
+.pb{height:5px;background:var(--bg);border-radius:99px;overflow:hidden}
+.pf{height:100%;border-radius:99px;transition:width .5s}
+.tl{display:flex;flex-direction:column}
+.tli{display:flex;gap:10px;padding:9px 0;position:relative}
+.tli::before{content:"";position:absolute;right:14px;top:30px;bottom:-2px;width:1.5px;background:var(--brd)}
+.tli:last-child::before{display:none}
+.tld{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:12px}
+.msgt{display:flex;flex-direction:column;gap:9px;padding:12px;max-height:260px;overflow-y:auto}
+.msgi{display:flex;gap:8px;align-items:flex-start}
+.msgi.me{flex-direction:row-reverse}
+.msb{padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.6;max-width:75%}
+.msb.ot{background:var(--bg);border-bottom-right-radius:3px}
+.msb.me{background:var(--p);color:#fff;border-bottom-left-radius:3px}
+.uc{background:var(--surf);border:1px solid var(--brd);border-radius:12px;overflow:hidden;transition:.2s;cursor:pointer}
+.uc:hover{box-shadow:0 5px 16px rgba(0,0,0,.09);transform:translateY(-2px)}
+.uci{height:100px;background:linear-gradient(135deg,#1a2f4a,#0A3D62);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);position:relative}
+.ucb{position:absolute;top:7px;right:7px;display:flex;gap:4px;flex-direction:column;align-items:flex-end}
+.uz{display:flex;flex-direction:column;align-items:center;gap:7px;border:2px dashed var(--brd);border-radius:11px;padding:18px;cursor:pointer;text-align:center;transition:.2s}
+.uz:hover{border-color:var(--p)}
+@media(max-width:700px){.lcard{grid-template-columns:1fr}.ll{display:none}.fg2,.fg3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useRef,useCallback,useMemo}=React;
+
+/* ═══════════════════════════ DATA ═══════════════════════════ */
+const TODAY=new Date().toISOString().split("T")[0];
+const NOW=()=>new Date().toISOString();
+const gid=p=>`${p}-${Date.now()}-${Math.random().toString(36).slice(2,5)}`;
+const PROJ={nour:"نور سيتي",madenty:"مدينتي",capital:"العاصمة الإدارية",company:"وحدات الشركة"};
+const UTYPES=["شقة","دوبلكس","بنتهاوس","تاون هاوس","فيلا","محل","مكتب","إيجار"];
+const RM={
+  director:{lbl:"المدير العام",c:"#0A3D62",bg:"#EFF6FF"},
+  marketing:{lbl:"التسويق",c:"#7C3AED",bg:"#F5F3FF"},
+  sales:{lbl:"المبيعات",c:"#059669",bg:"#ECFDF5"},
+  photographer:{lbl:"المصور",c:"#DC2626",bg:"#FEF2F2"},
+  designer:{lbl:"المصمم",c:"#DB2777",bg:"#FDF2F8"},
+  editor:{lbl:"المونتير",c:"#D97706",bg:"#FFFBEB"},
+  reception:{lbl:"الاستقبال",c:"#2563EB",bg:"#EFF6FF"},
+  after_sales:{lbl:"ما بعد البيع",c:"#0891B2",bg:"#ECFEFF"},
+  data_entry:{lbl:"إدخال البيانات",c:"#6B7280",bg:"#F9FAFB"},
+};
+const ROLELIST=[
+  {id:"director",l:"المدير العام",c:"#0A3D62"},{id:"sales",l:"المبيعات",c:"#059669"},
+  {id:"marketing",l:"التسويق",c:"#7C3AED"},{id:"photographer",l:"المصور",c:"#DC2626"},
+  {id:"designer",l:"المصمم",c:"#DB2777"},{id:"editor",l:"المونتير",c:"#D97706"},
+  {id:"reception",l:"الاستقبال",c:"#2563EB"},{id:"after_sales",l:"ما بعد البيع",c:"#0891B2"},
+  {id:"data_entry",l:"إدخال البيانات",c:"#6B7280"},
+];
+
+let DB={
+  users:[
+    {id:"dir-1",name:"أحمد الدايم",email:"admin@il.com",pw:"admin123",role:"director",status:"approved",phone:"01000000001",dept:"الإدارة",avatar:null},
+    {id:"mkt-1",name:"سارة محمود",email:"sara@il.com",pw:"123456",role:"marketing",status:"approved",phone:"01000000002",dept:"التسويق",avatar:null},
+    {id:"sal-1",name:"محمد عادل",email:"sales@il.com",pw:"123456",role:"sales",status:"approved",phone:"01000000003",dept:"المبيعات",avatar:null},
+    {id:"sal-2",name:"نور أحمد",email:"nour@il.com",pw:"123456",role:"sales",status:"approved",phone:"01000000010",dept:"المبيعات",avatar:null},
+    {id:"pho-1",name:"كريم علي",email:"photo@il.com",pw:"123456",role:"photographer",status:"approved",phone:"01000000004",dept:"التصوير",avatar:null},
+    {id:"des-1",name:"نهى حسن",email:"design@il.com",pw:"123456",role:"designer",status:"approved",phone:"01000000005",dept:"التصميم",avatar:null},
+    {id:"edi-1",name:"عمر فاروق",email:"editor@il.com",pw:"123456",role:"editor",status:"approved",phone:"01000000006",dept:"المونتاج",avatar:null},
+    {id:"rec-1",name:"دينا سامي",email:"rec@il.com",pw:"123456",role:"reception",status:"approved",phone:"01000000007",dept:"الاستقبال",avatar:null},
+    {id:"dat-1",name:"مروة إبراهيم",email:"data@il.com",pw:"123456",role:"data_entry",status:"approved",phone:"01000000009",dept:"إدخال البيانات",avatar:null},
+  ],
+  clients:[
+    {id:"c1",name:"منى السيد",phone:"01111111111",email:"mona@mail.com",status:"hot",source:"facebook",assignedTo:"sal-1",notes:"مهتمة بـ3 غرف",followUp:TODAY,createdAt:"2026-04-01T09:00:00Z",project:"nour",type:"شقة",qualified:true,visited:false,signed:false,interactions:3,lastContact:"2026-04-03",quality:85},
+    {id:"c2",name:"إبراهيم حسن",phone:"01222222222",email:"",status:"warm",source:"instagram",assignedTo:"sal-1",notes:"يبحث عن استثمار",followUp:"2026-04-06",createdAt:"2026-04-02T10:00:00Z",project:"madenty",type:"شقة",qualified:true,visited:true,signed:false,interactions:5,lastContact:"2026-04-04",quality:72},
+    {id:"c3",name:"هالة عبدالله",phone:"01333333333",email:"",status:"cold",source:"google",assignedTo:"sal-2",notes:"استفسار أولي",followUp:"2026-04-10",createdAt:"2026-04-03T11:00:00Z",project:"capital",type:"فيلا",qualified:false,visited:false,signed:false,interactions:1,lastContact:"2026-04-03",quality:30},
+    {id:"c4",name:"طارق محمود",phone:"01444444444",email:"tarek@mail.com",status:"hot",source:"referral",assignedTo:"sal-1",notes:"جاهز للتعاقد",followUp:TODAY,createdAt:"2026-03-28T08:00:00Z",project:"nour",type:"شقة",qualified:true,visited:true,signed:true,interactions:8,lastContact:TODAY,quality:95},
+    {id:"c5",name:"ريهام صالح",phone:"01555555555",email:"",status:"warm",source:"tiktok",assignedTo:"sal-2",notes:"تريد محل",followUp:"2026-04-07",createdAt:"2026-04-04T09:30:00Z",project:"capital",type:"محل",qualified:false,visited:false,signed:false,interactions:2,lastContact:"2026-04-04",quality:55},
+  ],
+  units:[
+    {id:"u1",code:"NC-A-101",project:"nour",type:"شقة",rooms:3,area:145,floor:1,price:2500000,status:"available",owner:"شركة النور",assignedTo:"sal-1",notes:"",featured:true,important:true,adBudget:5000,createdAt:"2026-03-01"},
+    {id:"u2",code:"NC-A-201",project:"nour",type:"شقة",rooms:2,area:110,floor:2,price:1900000,status:"reserved",owner:"شركة النور",assignedTo:"sal-1",notes:"محجوزة",featured:false,important:false,adBudget:0,createdAt:"2026-03-01"},
+    {id:"u3",code:"EL-B-301",project:"capital",type:"دوبلكس",rooms:4,area:220,floor:3,price:5200000,status:"available",owner:"مجموعة إيليت",assignedTo:"",notes:"",featured:true,important:true,adBudget:8000,createdAt:"2026-03-15"},
+    {id:"u4",code:"EL-B-101",project:"capital",type:"شقة",rooms:3,area:160,floor:1,price:3100000,status:"sold",owner:"مجموعة إيليت",assignedTo:"sal-1",notes:"تم البيع",featured:false,important:false,adBudget:0,createdAt:"2026-03-15"},
+    {id:"u5",code:"MD-D-101",project:"madenty",type:"فيلا",rooms:6,area:450,floor:1,price:15000000,status:"available",owner:"مدينتي",assignedTo:"sal-2",notes:"",featured:false,important:true,adBudget:20000,createdAt:"2026-03-22"},
+    {id:"u6",code:"CP-A-201",project:"company",type:"مكتب",rooms:4,area:200,floor:2,price:4500000,status:"available",owner:"IL العقارية",assignedTo:"",notes:"وحدة خاصة بالشركة",featured:true,important:true,adBudget:0,createdAt:"2026-03-01"},
+  ],
+  tasks:[
+    {id:"t1",title:"متابعة منى السيد",desc:"مكالمة تأكيد الزيارة",status:"pending",priority:"urgent",to:"sal-1",by:"dir-1",due:TODAY,startAt:null,endAt:null,notes:"",createdAt:"2026-04-03T08:00:00Z",daily:true},
+    {id:"t2",title:"تصوير وحدات نور سيتي",desc:"تصوير A-101 و A-201",status:"pending",priority:"high",to:"pho-1",by:"dir-1",due:"2026-04-05",startAt:null,endAt:null,notes:"",createdAt:"2026-04-02T08:00:00Z",daily:false},
+    {id:"t3",title:"تصميم بوست",desc:"بوست حملة أبريل",status:"in_progress",priority:"medium",to:"des-1",by:"mkt-1",due:"2026-04-06",startAt:"2026-04-04T09:00:00Z",endAt:null,notes:"",createdAt:"2026-04-02T08:00:00Z",daily:false},
+    {id:"t4",title:"رفع فيديو السيلز",desc:"فيديو العرض اليومي",status:"done",priority:"high",to:"sal-1",by:"mkt-1",due:TODAY,startAt:"2026-04-04T10:00:00Z",endAt:"2026-04-04T11:30:00Z",notes:"تم بنجاح",createdAt:"2026-04-03T08:00:00Z",daily:true},
+  ],
+  campaigns:[
+    {id:"camp1",name:"نور سيتي - أبريل",platform:"facebook",status:"active",leads:145,qualified:38,budget:15000,spent:9800,sales:"sal-1",by:"mkt-1"},
+    {id:"camp2",name:"إيليت - جوجل",platform:"google",status:"active",leads:89,qualified:21,budget:20000,spent:12500,sales:"sal-2",by:"mkt-1"},
+    {id:"camp3",name:"كريستال - إنستجرام",platform:"instagram",status:"paused",leads:62,qualified:15,budget:8000,spent:4200,sales:"sal-1",by:"mkt-1"},
+  ],
+  notifs:[
+    {id:"n1",title:"عميل جديد",msg:"منى السيد — نور سيتي",time:NOW(),read:false,type:"client",roles:["director","marketing"],link:"clients",pri:"normal"},
+    {id:"n2",title:"مهمة متأخرة",msg:"رفع فيديو السيلز",time:new Date(Date.now()-3600000).toISOString(),read:false,type:"task",roles:["director"],link:"tasks",pri:"high"},
+    {id:"n3",title:"طلب حساب",msg:"طلب تسجيل ينتظر الموافقة",time:new Date(Date.now()-7200000).toISOString(),read:true,type:"account",roles:["director"],link:"approvals",pri:"normal"},
+    {id:"n4",title:"حملة تحتاج مراجعة",msg:"إيليت - جوجل — أداء منخفض",time:new Date(Date.now()-10000000).toISOString(),read:false,type:"campaign",roles:["marketing","director"],link:"campaigns",pri:"high"},
+  ],
+  logs:[
+    {id:"a1",uid:"sal-1",uname:"محمد عادل",action:"تسجيل عميل",target:"منى السيد",time:new Date(Date.now()-1800000).toISOString(),type:"client"},
+    {id:"a2",uid:"mkt-1",uname:"سارة محمود",action:"إنشاء حملة",target:"نور سيتي - أبريل",time:new Date(Date.now()-3600000).toISOString(),type:"campaign"},
+  ],
+  adReqs:[
+    {id:"ar1",by:"sal-1",unitId:"u1",msg:"أريد حملة لهذه الوحدة",status:"pending",budget:5000,platform:"facebook",createdAt:NOW(),mktNotes:"",salesNotes:"ميزانية متاحة"},
+  ],
+  groups:[
+    {id:"g1",name:"عملاء نور سيتي",color:"#3B82F6"},{id:"g2",name:"عملاء مدينتي",color:"#10B981"},
+    {id:"g3",name:"عملاء العاصمة",color:"#8B5CF6"},{id:"g4",name:"عملاء شقق",color:"#F59E0B"},
+  ],
+  messages:[{id:"msg1",from:"dir-1",to:"sal-1",text:"محمد، ركز اليوم على إبراهيم حسن",time:new Date(Date.now()-86400000).toISOString(),read:false}],
+  visits:[
+    {id:"v1",clientId:"c2",clientName:"إبراهيم حسن",date:"2026-04-03",salesId:"sal-1",signed:false,notes:"معاينة"},
+    {id:"v2",clientId:"c4",clientName:"طارق محمود",date:TODAY,salesId:"sal-1",signed:true,notes:"توقيع العقد"},
+  ],
+  files:[
+    {id:"f1",name:"صور_NC_A101.zip",size:"12.4 MB",type:"image",date:"2026-04-01T10:00:00Z",by:"pho-1",linkedTo:"u1",status:"approved",folder:"نور سيتي"},
+    {id:"f2",name:"فيديو_ترويجي.mp4",size:"245 MB",type:"video",date:"2026-04-02T11:00:00Z",by:"edi-1",linkedTo:"u3",status:"pending",folder:"فيديوهات"},
+  ],
+  settings:{dark:false,targets:{leads:200,deals:10,revenue:10000000},companyName:"IL Real Estate"},
+};
+
+/* ═══════════════════════════ UTILS ═══════════════════════════ */
+const fmt=n=>Number(n||0).toLocaleString("ar-EG");
+const fmtD=d=>{try{return new Date(d).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"});}catch{return d||"";}};
+const fmtT=d=>{try{return new Date(d).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});}catch{return "";}};
+const ago=d=>{const m=Math.floor((Date.now()-new Date(d).getTime())/60000);if(m<1)return"الآن";if(m<60)return`${m}د`;const h=Math.floor(m/60);if(h<24)return`${h}س`;return`${Math.floor(h/24)}ي`;};
+
+/* ═══════════════════════════ ICONS ═══════════════════════════ */
+const IC={
+  home:"M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10",
+  users:"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75",
+  build:"M3 3h18v18H3z M9 3v18 M15 3v18 M3 9h18 M3 15h18",
+  chart:"M18 20V10 M12 20V4 M6 20v-6",bell:"M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9 M13.73 21a2 2 0 01-3.46 0",
+  search:"M21 21l-4.35-4.35 M11 19A8 8 0 1019 11",logout:"M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4 M16 17l5-5-5-5 M21 12H9",
+  plus:"M12 5v14 M5 12h14",check:"M20 6L9 17l-5-5",x:"M18 6L6 18 M6 6l12 12",
+  edit:"M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7 M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z",
+  trash:"M3 6h18 M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6 M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2",
+  phone:"M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12 19.79 19.79 0 011.61 3.45 2 2 0 013.63 1h3a2 2 0 012 1.72c.127.96.361 1.9.7 2.81a2 2 0 01-.45 2.11L7.91 8.41a16 16 0 006 6",
+  cam:"M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z M12 9a4 4 0 100 8 4 4 0 000-8z",
+  video:"M23 7l-7 5 7 5V7z M1 5h15v14H1z",
+  spark:"M12 3l-1.9 5.8a2 2 0 01-1.3 1.3L3 12l5.8 1.9a2 2 0 011.3 1.3L12 21l1.9-5.8a2 2 0 011.3-1.3L21 12l-5.8-1.9a2 2 0 01-1.3-1.3z",
+  shield:"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  target:"M12 22a10 10 0 100-20 10 10 0 000 20z M12 18a6 6 0 100-12 6 6 0 000 12z M12 14a2 2 0 100-4 2 2 0 000 4z",
+  trend:"M23 6L13.5 15.5l-5-5L1 18 M17 6h6v6",upload:"M16 16l-4-4-4 4 M12 12v9 M20.4 18.4A5 5 0 0018 9h-1.3A8 8 0 103 16.3",
+  clock:"M12 22a10 10 0 100-20 10 10 0 000 20z M12 6v6l4 2",
+  settings:"M12 15a3 3 0 100-6 3 3 0 000 6z M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z",
+  file:"M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z M13 2v7h7",
+  lock:"M19 11H5a2 2 0 00-2 2v7a2 2 0 002 2h14a2 2 0 002-2v-7a2 2 0 00-2-2z M7 11V7a5 5 0 0110 0v4",
+  send:"M22 2L11 13 M22 2L15 22l-4-9-9-4z",user:"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2 M12 11a4 4 0 100-8 4 4 0 000 8z",
+  cr:"M9 18l6-6-6-6",msg:"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z",
+  tag:"M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z M7 7h.01",
+  folder:"M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z",
+  moon:"M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z",
+  dl:"M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4 M7 10l5 5 5-5 M12 15V3",
+  act:"M22 12h-4l-3 9L9 3l-3 9H2",zap:"M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+};
+function Ic({n,s=16}){
+  const d=IC[n]||"";
+  return <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d.split(" M").map((seg,i)=><path key={i} d={i===0?seg:"M"+seg}/>)}</svg>;
+}
+
+/* ═══════════════════════════ STORE ═══════════════════════════ */
+function useStore(){
+  const [store,setStore]=useState({...DB});
+  const update=useCallback(p=>{Object.assign(DB,p);setStore(s=>({...s,...p}));},[]);
+  return {store,update};
+}
+
+/* ═══════════════════════════ SEARCH ════════════════════════════ */
+function GSearch({store,setTab,setDetail}){
+  const [q,setQ]=useState("");const [show,setShow]=useState(false);const ref=useRef(null);
+  useEffect(()=>{const h=e=>{if(!ref.current?.contains(e.target))setShow(false);};document.addEventListener("mousedown",h);return()=>document.removeEventListener("mousedown",h);},[]);
+  const res=useMemo(()=>{if(!q.trim())return null;return{clients:store.clients.filter(c=>c.name.includes(q)||c.phone.includes(q)).slice(0,4),units:store.units.filter(u=>u.code.toLowerCase().includes(q.toLowerCase())||PROJ[u.project]?.includes(q)).slice(0,3),users:store.users.filter(u=>u.name.includes(q)).slice(0,3)};},[q,store]);
+  const has=res&&Object.values(res).some(a=>a.length>0);
+  return(
+    <div className="sw" ref={ref}>
+      <input className="si" placeholder="بحث من أول حرف..." value={q} onChange={e=>{setQ(e.target.value);setShow(true);}} onFocus={()=>setShow(true)}/>
+      <span style={{position:"absolute",right:9,top:"50%",transform:"translateY(-50%)",color:"var(--fnt)"}}><Ic n="search" s={14}/></span>
+      {show&&has&&(
+        <div className="sr-box">
+          {res.clients.length>0&&<><div className="sr-g">العملاء</div>{res.clients.map(c=>(
+            <div key={c.id} className="sr-i" onClick={()=>{setQ("");setShow(false);setDetail({type:"client",data:c});setTab("client_detail");}}>
+              <div style={{width:28,height:28,borderRadius:8,background:"#EFF6FF",color:"#0A3D62",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:12,flexShrink:0}}>{c.name[0]}</div>
+              <div><div style={{fontWeight:600,fontSize:12.5}}>{c.name}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{c.phone}</div></div>
+              <span className={`b b${c.status[0]}`} style={{marginRight:"auto"}}>{c.status==="hot"?"ساخن":c.status==="warm"?"دافئ":"بارد"}</span>
+            </div>
+          ))}</>}
+          {res.units.length>0&&<><div className="sr-g">الوحدات</div>{res.units.map(u=>(
+            <div key={u.id} className="sr-i" onClick={()=>{setQ("");setShow(false);setDetail({type:"unit",data:u});setTab("unit_detail");}}>
+              <div style={{width:28,height:28,borderRadius:8,background:"#F5F3FF",color:"#7C3AED",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Ic n="build" s={13}/></div>
+              <div><div style={{fontWeight:600,fontSize:12.5}}>{u.code}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{PROJ[u.project]}</div></div>
+            </div>
+          ))}</>}
+          {res.users.length>0&&<><div className="sr-g">الموظفون</div>{res.users.map(u=>(
+            <div key={u.id} className="sr-i" onClick={()=>{setQ("");setShow(false);setDetail({type:"user",data:u});setTab("user_detail");}}>
+              <div style={{width:28,height:28,borderRadius:8,background:RM[u.role]?.bg||"#EFF6FF",color:RM[u.role]?.c||"#0A3D62",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:12,flexShrink:0}}>{u.name[0]}</div>
+              <div><div style={{fontWeight:600,fontSize:12.5}}>{u.name}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{RM[u.role]?.lbl}</div></div>
+            </div>
+          ))}</>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ═══════════════════════════ IL CHAT ════════════════════════════ */
+function ILChat({cu,store,alertText,setAlertText}){
+  const [open,setOpen]=useState(false);
+  const [msgs,setMsgs]=useState([{id:1,r:"ai",t:`مرحباً ${cu.name}! 🏠 أنا IL، مساعدك الذكي.`}]);
+  const [inp,setInp]=useState("");const [loading,setL]=useState(false);const ref=useRef(null);
+  const sugs=["الوحدات المتاحة","من أولوية المتابعة؟","اكتب إعلان مميز","تقرير أداء اليوم"];
+  useEffect(()=>{if(alertText){setOpen(true);setMsgs(p=>[...p,{id:Date.now(),r:"ai",t:`⚠️ تنبيه: ${alertText}\n\nهل تريد إجراء فوري؟ قل "نعم".`}]);setAlertText(null);}},[alertText]);
+  useEffect(()=>{if(ref.current)ref.current.scrollTop=ref.current.scrollHeight;},[msgs]);
+  const send=async text=>{
+    if(!text?.trim()||loading)return;
+    setMsgs(p=>[...p,{id:Date.now(),r:"usr",t:text}]);setInp("");setL(true);
+    await new Promise(r=>setTimeout(r,800));
+    const q=text.toLowerCase();let reply="";
+    if(q.includes("وحدات")||q.includes("متاحة")){const av=store.units.filter(u=>u.status==="available");reply=`🏠 ${av.length} وحدة متاحة:\n${av.slice(0,3).map(u=>`• ${u.code} — ${PROJ[u.project]}\n  ${u.type} | ${u.area}م² | ${fmt(u.price)} ج.م`).join("\n\n")}`;}
+    else if(q.includes("إعلان")||q.includes("اعلان")){const u=store.units.find(u=>u.status==="available"&&u.featured);reply=`📣 إعلان مقترح:\n\n🏡 فرصة في ${PROJ[u?.project]||"نور سيتي"}!\n${u?.type||"شقة"} فاخرة ${u?.rooms||3} غرف — ${u?.area||145}م²\n✅ سعر: ${fmt(u?.price||2500000)} ج.م\n📞 تواصل الآن`;}
+    else if(q.includes("اولوية")||q.includes("عملاء")){const hot=store.clients.filter(c=>c.status==="hot");reply=`👥 أولوية المتابعة:\n${hot.map(c=>`• ${c.name} — ${c.phone}\n  جودة: ${c.quality}%`).join("\n\n")}`;}
+    else if(q.includes("تقرير")||q.includes("أداء")){reply=`📊 تقرير اليوم:\n• مهام مكتملة: ${store.tasks.filter(t=>t.status==="done").length}/${store.tasks.length}\n• عملاء جدد: ${store.clients.filter(c=>c.createdAt?.startsWith(TODAY)).length}\n• وحدات متاحة: ${store.units.filter(u=>u.status==="available").length}`;}
+    else{reply=`🤖 ملخص:\n• عملاء ساخنون: ${store.clients.filter(c=>c.status==="hot").length}\n• مهام عاجلة: ${store.tasks.filter(t=>t.priority==="urgent").length}\n• وحدات متاحة: ${store.units.filter(u=>u.status==="available").length}`;}
+    setMsgs(p=>[...p,{id:Date.now()+1,r:"ai",t:reply}]);setL(false);
+  };
+  return(
+    <div className="ilc">
+      {open&&(
+        <div className="ilw fu">
+          <div className="ilh"><div className="iln"><Ic n="spark" s={14}/> IL Assistant <div className="ild"/></div><button onClick={()=>setOpen(false)} style={{background:"none",border:"none",color:"#fff",cursor:"pointer"}}><Ic n="x" s={14}/></button></div>
+          <div className="ilms" ref={ref}>{msgs.map(m=><div key={m.id} className={`ilm ${m.r}`}>{m.t}</div>)}{loading&&<div className="ilm ai">IL يفكر...</div>}</div>
+          {msgs.length<=2&&<div style={{display:"flex",flexDirection:"column",gap:4,padding:"0 10px 9px"}}>{sugs.slice(0,3).map((s,i)=><button key={i} onClick={()=>send(s)} style={{background:"var(--bg)",border:"1px solid var(--brd)",borderRadius:7,padding:"5px 10px",fontSize:11.5,cursor:"pointer",textAlign:"right",fontFamily:"inherit",color:"var(--txt)"}}>{s}</button>)}</div>}
+          <div className="ilin"><input className="ilip" placeholder="اسأل IL..." value={inp} onChange={e=>setInp(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send(inp)}/><button onClick={()=>send(inp)} style={{background:"var(--p)",color:"#fff",border:"none",borderRadius:8,padding:"7px 10px",cursor:"pointer"}}><Ic n="send" s={13}/></button></div>
+        </div>
+      )}
+      <button className="ilbtn fl" onClick={()=>setOpen(!open)}>{open?<Ic n="x" s={18}/>:"IL"}</button>
+    </div>
+  );
+}
+
+/* ═══════════════════════════ LOGIN ═════════════════════════════ */
+function Login({onLogin}){
+  const [step,setStep]=useState("role");const [role,setRole]=useState(null);
+  const [email,setEmail]=useState("");const [pw,setPw]=useState("");const [err,setErr]=useState("");const [loading,setL]=useState(false);
+  const [su,setSu]=useState({name:"",phone:"",email:"",pw:"",cpw:"",role:"sales",dept:""});const [av,setAv]=useState(null);const [suOk,setSuOk]=useState(false);
+  const [dot,setDot]=useState(0);
+  useEffect(()=>{const t=setInterval(()=>setDot(p=>(p+1)%3),2000);return()=>clearInterval(t);},[]);
+  const doLogin=async()=>{setErr("");setL(true);await new Promise(r=>setTimeout(r,350));const u=DB.users.find(u=>u.email===email&&u.pw===pw);if(!u){setErr("بيانات الدخول غير صحيحة");setL(false);return;}if(u.status==="pending"){setErr("حسابك قيد المراجعة");setL(false);return;}if(u.status==="rejected"){setErr("تم رفض حسابك");setL(false);return;}onLogin(u);setL(false);};
+  const doSignup=async()=>{if(su.pw!==su.cpw){setErr("كلمات المرور غير متطابقة");return;}if(!su.name||!su.phone||!su.pw){setErr("يرجى ملء الحقول المطلوبة");return;}setL(true);await new Promise(r=>setTimeout(r,350));DB.users.push({id:gid("u"),...su,status:"pending",createdAt:NOW(),avatar:av});DB.notifs.unshift({id:gid("n"),title:"طلب حساب جديد",msg:`${su.name} — ${RM[su.role]?.lbl}`,time:NOW(),read:false,type:"account",roles:["director"],link:"approvals",pri:"normal"});setSuOk(true);setL(false);};
+  const handleAv=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>setAv(ev.target.result);r.readAsDataURL(f);};
+  if(suOk)return(<div className="lbg"><div style={{background:"#fff",borderRadius:22,padding:44,textAlign:"center",maxWidth:360,width:"100%"}}><div style={{width:60,height:60,background:"#DCFCE7",borderRadius:18,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}><Ic n="check" s={26}/></div><h2 style={{fontSize:20,fontWeight:800,marginBottom:8}}>تم إرسال الطلب! ✅</h2><p style={{color:"var(--mut)",fontSize:13,lineHeight:1.7}}>سيتم مراجعة طلبك من المدير العام.</p><button className="btn bp" style={{marginTop:20,width:"100%",justifyContent:"center"}} onClick={()=>{setSuOk(false);setStep("role");}}>العودة</button></div></div>);
+  return(
+    <div className="lbg">
+      <div className="lcard">
+        <div className="ll">
+          <div className="llogo">IL</div>
+          <div style={{fontSize:11,fontWeight:700,letterSpacing:2,opacity:.45,marginBottom:8}}>WELCOME TO</div>
+          <div style={{fontSize:24,fontWeight:800,lineHeight:1.3,marginBottom:10}}>IL Real Estate<br/>Operating System</div>
+          <div style={{fontSize:13,opacity:.6,lineHeight:1.7,marginBottom:22}}>منصة إدارة العقارات المتكاملة بذكاء اصطناعي متطور</div>
+          {[{ic:"shield",t:"نظام صلاحيات متعدد المستويات"},{ic:"spark",t:"ذكاء اصطناعي IL مدمج بالكامل"},{ic:"chart",t:"تقارير وتحليلات لحظية"},{ic:"target",t:"إدارة كاملة للعملاء والوحدات"}].map((f,i)=>(
+            <div key={i} style={{display:"flex",alignItems:"center",gap:9,padding:"9px 0",borderBottom:"1px solid rgba(255,255,255,.07)",fontSize:12.5,opacity:.78}}>
+              <div style={{width:30,height:30,borderRadius:8,background:"rgba(255,255,255,.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Ic n={f.ic} s={14}/></div>{f.t}
+            </div>
+          ))}
+          <div style={{fontSize:10,opacity:.25,marginTop:"auto",paddingTop:20}}>© 2026 IL Real Estate OS</div>
+          <div className="ldots">{[0,1,2].map(i=><div key={i} className={`ldot ${i===dot?"act":""}`}/>)}</div>
+        </div>
+        <div className="lr">
+          {step==="role"&&(
+            <div>
+              <h2 style={{fontSize:20,fontWeight:800,marginBottom:4}}>مرحباً بك 👋</h2>
+              <p style={{fontSize:12.5,color:"var(--mut)",marginBottom:20}}>اختر بوابة الدخول الخاصة بك</p>
+              <div className="rg">{ROLELIST.map(r=><button key={r.id} className="rbtn" onClick={()=>{setRole(r.id);setStep("login");setErr("");}}><div className="ric" style={{background:r.c}}><Ic n="user" s={13}/></div>{r.l}</button>)}</div>
+            </div>
+          )}
+          {step==="login"&&(
+            <div>
+              <button onClick={()=>setStep("role")} style={{display:"flex",alignItems:"center",gap:5,color:"var(--mut)",background:"none",border:"none",cursor:"pointer",fontSize:12,marginBottom:16,fontFamily:"inherit"}}><Ic n="cr" s={14}/> العودة</button>
+              <h2 style={{fontSize:20,fontWeight:800,marginBottom:4}}>تسجيل الدخول</h2>
+              <p style={{fontSize:12.5,color:"var(--mut)",marginBottom:20}}>بوابة {ROLELIST.find(r=>r.id===role)?.l}</p>
+              {err&&<div style={{background:"#FEE2E2",color:"#DC2626",padding:"9px 12px",borderRadius:8,fontSize:12.5,marginBottom:13}}>{err}</div>}
+              <div style={{display:"flex",flexDirection:"column",gap:11}}>
+                <div className="fg"><label className="fl">البريد الإلكتروني</label><input className="fi" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin@il.com"/></div>
+                <div className="fg"><label className="fl">كلمة المرور</label><input className="fi" type="password" value={pw} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==="Enter"&&doLogin()} placeholder="••••••••"/></div>
+                <button className="btn bp" style={{justifyContent:"center",padding:"11px"}} onClick={doLogin} disabled={loading}>{loading?"جاري الدخول...":"دخول للنظام ←"}</button>
+                <button onClick={()=>{setStep("signup");setErr("");}} style={{background:"none",border:"none",cursor:"pointer",fontSize:12.5,color:"var(--mut)",fontFamily:"inherit",textAlign:"center"}}>ليس لديك حساب؟ <span style={{color:"var(--p)",fontWeight:700}}>إنشاء حساب</span></button>
+              </div>
+              <div style={{marginTop:18,padding:"11px 13px",background:"var(--bg)",borderRadius:9,fontSize:11.5,color:"var(--mut)",lineHeight:1.9}}>
+                <strong style={{display:"block",marginBottom:3}}>بيانات تجريبية:</strong>
+                المدير: admin@il.com / admin123<br/>مبيعات: sales@il.com / 123456<br/>تسويق: sara@il.com / 123456
+              </div>
+            </div>
+          )}
+          {step==="signup"&&(
+            <div>
+              <button onClick={()=>setStep("role")} style={{display:"flex",alignItems:"center",gap:5,color:"var(--mut)",background:"none",border:"none",cursor:"pointer",fontSize:12,marginBottom:14,fontFamily:"inherit"}}><Ic n="cr" s={14}/> العودة</button>
+              <h2 style={{fontSize:19,fontWeight:800,marginBottom:4}}>إنشاء حساب جديد</h2>
+              <p style={{fontSize:12,color:"var(--mut)",marginBottom:14}}>سيتم مراجعة طلبك من المدير</p>
+              {err&&<div style={{background:"#FEE2E2",color:"#DC2626",padding:"8px 12px",borderRadius:8,fontSize:12,marginBottom:11}}>{err}</div>}
+              <div style={{display:"flex",justifyContent:"center",marginBottom:12}}>
+                <label style={{position:"relative",width:60,height:60,cursor:"pointer"}}>
+                  <div style={{width:60,height:60,borderRadius:16,background:"var(--bg)",display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",border:"2px dashed var(--brd)"}}>{av?<img src={av} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<Ic n="user" s={22}/>}</div>
+                  <input type="file" accept="image/*" style={{display:"none"}} onChange={handleAv}/>
+                </label>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:10,maxHeight:260,overflowY:"auto"}}>
+                <div className="fg2"><div className="fg"><label className="fl">الاسم *</label><input className="fi" value={su.name} onChange={e=>setSu({...su,name:e.target.value})}/></div><div className="fg"><label className="fl">الهاتف *</label><input className="fi" value={su.phone} onChange={e=>setSu({...su,phone:e.target.value})}/></div></div>
+                <div className="fg2"><div className="fg"><label className="fl">كلمة المرور *</label><input className="fi" type="password" value={su.pw} onChange={e=>setSu({...su,pw:e.target.value})}/></div><div className="fg"><label className="fl">تأكيد المرور *</label><input className="fi" type="password" value={su.cpw} onChange={e=>setSu({...su,cpw:e.target.value})}/></div></div>
+                <div className="fg2">
+                  <div className="fg"><label className="fl">الدور</label><select className="fi fsel" value={su.role} onChange={e=>setSu({...su,role:e.target.value})}>{ROLELIST.filter(r=>r.id!=="director").map(r=><option key={r.id} value={r.id}>{r.l}</option>)}</select></div>
+                  <div className="fg"><label className="fl">القسم</label><input className="fi" value={su.dept} onChange={e=>setSu({...su,dept:e.target.value})}/></div>
+                </div>
+              </div>
+              <button className="btn bp" style={{justifyContent:"center",padding:"11px",marginTop:13,width:"100%"}} onClick={doSignup} disabled={loading}>{loading?"جاري الإرسال...":"تقديم طلب الحساب"}</button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════ SIDEBAR ═══════════════════════════ */
+function Sidebar({tab,setTab,cu,onLogout,store}){
+  const r=cu.role;const isDir=r==="director",isMkt=r==="marketing",isSales=r==="sales";
+  const pending=DB.users.filter(u=>u.status==="pending").length;
+  const unreadMsg=(store.messages||[]).filter(m=>m.to===cu.id&&!m.read).length;
+  const nav=[
+    ...(isDir||isMkt?[{id:"dashboard",l:"الرئيسية",ic:"home",s:"عام"}]:[]),
+    ...(isDir?[{id:"director",l:"بوابة المدير",ic:"shield"},{id:"clients",l:"العملاء",ic:"users",s:"إدارة"},{id:"units",l:"الوحدات",ic:"build"},{id:"tasks",l:"المهام",ic:"check"},{id:"campaigns",l:"الحملات",ic:"target",s:"تسويق"},{id:"ad_requests",l:"طلبات إعلانات",ic:"zap"},{id:"approvals",l:"موافقات",ic:"lock",s:"الإدارة",badge:pending||null},{id:"team",l:"الفريق",ic:"users"},{id:"messages",l:"الرسائل",ic:"msg",badge:unreadMsg||null},{id:"visits",l:"زيارات المكتب",ic:"build"}]:[]),
+    ...(isMkt?[{id:"marketing",l:"بوابة التسويق",ic:"chart",s:"عام"},{id:"campaigns",l:"الحملات",ic:"target"},{id:"ad_requests",l:"طلبات إعلانات",ic:"zap"},{id:"clients",l:"العملاء",ic:"users"},{id:"units",l:"الوحدات",ic:"build"},{id:"tasks",l:"المهام",ic:"check",s:"العمليات"},{id:"messages",l:"الرسائل",ic:"msg",badge:unreadMsg||null}]:[]),
+    ...(isSales?[{id:"sales",l:"بوابتي",ic:"zap",s:"عام"},{id:"my_clients",l:"عملائي",ic:"users"},{id:"units",l:"الوحدات المتاحة",ic:"build"},{id:"my_tasks",l:"مهامي اليوم",ic:"check",s:"العمليات"},{id:"ad_requests",l:"طلب حملة",ic:"target"},{id:"messages",l:"الرسائل",ic:"msg",badge:unreadMsg||null}]:[]),
+    ...(r==="photographer"?[{id:"photographer",l:"بوابة المصور",ic:"cam",s:"عام"}]:[]),
+    ...(r==="designer"?[{id:"designer",l:"بوابة المصمم",ic:"edit",s:"عام"}]:[]),
+    ...(r==="editor"?[{id:"editor",l:"بوابة المونتير",ic:"video",s:"عام"}]:[]),
+    ...(r==="reception"?[{id:"reception",l:"بوابة الاستقبال",ic:"phone",s:"عام"},{id:"visits",l:"زيارات المكتب",ic:"build"}]:[]),
+    ...(r==="after_sales"?[{id:"after_sales",l:"ما بعد البيع",ic:"act",s:"عام"}]:[]),
+    ...(r==="data_entry"?[{id:"data_entry",l:"إدخال البيانات",ic:"file",s:"عام"},{id:"units",l:"الوحدات",ic:"build"}]:[]),
+    {id:"profile",l:"الملف الشخصي",ic:"user",s:"حسابي"},
+    ...(isDir||isMkt?[{id:"storage",l:"مساحة التخزين",ic:"upload"}]:[]),
+    ...(isDir?[{id:"settings",l:"الإعدادات",ic:"settings"}]:[]),
+  ];
+  let lastSec=null;
+  return(
+    <div className="sb">
+      <div className="sb-logo"><div className="logo-box">IL</div><div><div style={{fontSize:12.5,fontWeight:700}}>IL Real Estate OS</div><div style={{fontSize:10,opacity:.45}}>نظام التشغيل العقاري</div></div></div>
+      <nav className="sb-nav">{nav.map(item=>{const ss=item.s&&item.s!==lastSec;if(item.s)lastSec=item.s;return(<div key={item.id}>{ss&&<div className="sb-sec">{item.s}</div>}<button className={`ni ${tab===item.id?"act":""}`} onClick={()=>setTab(item.id)}><Ic n={item.ic} s={14}/><span>{item.l}</span>{item.badge?<span className="nb">{item.badge}</span>:null}</button></div>);})}</nav>
+      <div className="sb-foot">
+        <div className="sb-u" onClick={()=>setTab("profile")}>
+          <div style={{width:30,height:30,borderRadius:9,background:"rgba(255,255,255,.2)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:12,overflow:"hidden",flexShrink:0}}>{cu.avatar?<img src={cu.avatar} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:cu.name[0]}</div>
+          <div style={{flex:1,overflow:"hidden"}}><div style={{fontSize:12.5,fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{cu.name}</div><div style={{fontSize:10,opacity:.55}}>{RM[r]?.lbl}</div></div>
+        </div>
+        <button className="ni" onClick={onLogout}><Ic n="logout" s={14}/>تسجيل الخروج</button>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════ NOTIF ═════════════════════════════ */
+function NotifPanel({store,cu,setTab,onClose,update}){
+  const r=cu.role;
+  const my=store.notifs.filter(n=>{if(r==="director")return true;if(r==="marketing")return n.roles?.includes("marketing")||n.roles?.includes("director");return n.roles?.includes(r);});
+  const markRead=id=>{const notifs=store.notifs.map(n=>id?(n.id===id?{...n,read:true}:n):{...n,read:true});DB.notifs=notifs;update({notifs});};
+  return(
+    <div className="nd">
+      <div style={{padding:"11px 14px",borderBottom:"1px solid var(--brd)",display:"flex",justifyContent:"space-between",alignItems:"center"}}><span style={{fontWeight:700,fontSize:13}}>الإشعارات</span><button className="btn bsm bs" onClick={()=>markRead(null)} style={{fontSize:11}}>تحديد الكل مقروء</button></div>
+      {my.length===0?<div style={{padding:24,textAlign:"center",color:"var(--mut)",fontSize:13}}>لا توجد إشعارات</div>:
+      my.slice(0,8).map(n=>(
+        <div key={n.id} className={`ni-i ${!n.read?"unr":""}`} onClick={()=>{markRead(n.id);setTab(n.link||"dashboard");onClose();}}>
+          <div style={{display:"flex",gap:9,alignItems:"flex-start"}}>
+            <div style={{width:30,height:30,borderRadius:9,background:n.pri==="high"?"#FEE2E2":"#EFF6FF",color:n.pri==="high"?"#DC2626":"#0A3D62",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Ic n={n.type==="client"?"users":n.type==="task"?"check":"bell"} s={14}/></div>
+            <div style={{flex:1}}><div style={{fontWeight:600,fontSize:12.5}}>{n.title}</div><div style={{fontSize:12,color:"var(--mut)"}}>{n.msg}</div><div style={{fontSize:10.5,color:"var(--fnt)",marginTop:2}}>{fmtD(n.time)} — {fmtT(n.time)}</div></div>
+            {!n.read&&<div style={{width:7,height:7,borderRadius:"50%",background:"var(--p)",marginTop:4,flexShrink:0}}/>}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ═══════════════════════════ PAGES ═════════════════════════════ */
+function Dashboard({store,setTab}){
+  const avail=store.units.filter(u=>u.status==="available").length;
+  const hot=store.clients.filter(c=>c.status==="hot").length;
+  const tasks=store.tasks.filter(t=>t.status==="pending").length;
+  const leads=store.campaigns.reduce((s,c)=>s+c.leads,0);
+  const monthly=Object.entries(store.clients.reduce((acc,c)=>{const m=c.createdAt?.slice(0,7);if(m)acc[m]=(acc[m]||0)+1;return acc},{})).sort();
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">لوحة التحكم</div><div className="ps">نظرة شاملة على أداء الشركة</div></div></div>
+      <div className="aib">
+        <div className="aibt"><Ic n="spark" s={17}/> الملخص التنفيذي اليومي — IL</div>
+        <div className="aibx">{`الأداء العام مستقر. عندك ${hot} عملاء ساخنين بحاجة متابعة، ${tasks} مهمة معلقة، و${avail} وحدة متاحة.`}</div>
+        <div className="aits">
+          {hot>0&&<div className="ait al" onClick={()=>setTab("clients")} style={{cursor:"pointer"}}>⚠️ {hot} عملاء ساخنون</div>}
+          {tasks>0&&<div className="ait al" onClick={()=>setTab("tasks")} style={{cursor:"pointer"}}>⚠️ {tasks} مهام معلقة</div>}
+          <div className="ait">{store.campaigns.filter(c=>c.status==="active").length} حملات نشطة</div>
+        </div>
+      </div>
+      <div className="sg">{[{l:"إجمالي العملاء",v:store.clients.length,c:"#0A3D62",ic:"users",tab:"clients"},{l:"الوحدات المتاحة",v:avail,c:"#059669",ic:"build",tab:"units"},{l:"المهام المعلقة",v:tasks,c:"#D97706",ic:"clock",tab:"tasks"},{l:"إجمالي الليدز",v:fmt(leads),c:"#7C3AED",ic:"trend",tab:"campaigns"}].map((s,i)=>(
+        <div key={i} className="sc" onClick={()=>setTab(s.tab)}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}><div className="si-ic" style={{background:s.c}}><Ic n={s.ic} s={16}/></div><span style={{fontSize:10.5,fontWeight:600,padding:"2px 7px",borderRadius:99,background:"#DCFCE7",color:"#16A34A"}}>+12%</span></div><div style={{fontSize:22,fontWeight:800}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>
+      ))}</div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
+        <div className="card"><div className="ch"><span className="ct">آخر النشاطات</span></div><div>{store.logs.map(a=>(
+          <div key={a.id} style={{display:"flex",gap:10,alignItems:"center",padding:"10px 16px",borderBottom:"1px solid var(--brd)"}}>
+            <div style={{width:30,height:30,borderRadius:8,background:"var(--bg)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Ic n={a.type==="client"?"users":"act"} s={13}/></div>
+            <div style={{flex:1}}><div style={{fontSize:12.5,fontWeight:600}}>{a.action}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{a.uname} — {a.target}</div></div>
+            <div style={{fontSize:11,color:"var(--fnt)"}}>{ago(a.time)}</div>
+          </div>
+        ))}</div></div>
+        <div className="card"><div className="ch"><span className="ct">عملاء كل شهر</span></div><div className="cb" style={{display:"flex",gap:8,flexWrap:"wrap"}}>{monthly.map(([m,count])=>(
+          <div key={m} style={{padding:"9px 13px",background:"var(--bg)",borderRadius:9,textAlign:"center",cursor:"pointer"}} onClick={()=>setTab("clients")}>
+            <div style={{fontSize:18,fontWeight:800,color:"var(--p)"}}>{count}</div><div style={{fontSize:11,color:"var(--mut)"}}>{m}</div>
+          </div>
+        ))}</div></div>
+      </div>
+    </div>
+  );
+}
+
+function ClientsPage({store,cu,update,setDetail,setTab}){
+  const [search,setSearch]=useState("");const [fSt,setFSt]=useState("all");const [fPr,setFPr]=useState("all");const [fDate,setFDate]=useState("");
+  const [showAdd,setShowAdd]=useState(false);const [editId,setEditId]=useState(null);const [showGrp,setShowGrp]=useState(false);const [ng,setNG]=useState({name:"",color:"#3B82F6"});
+  const [form,setForm]=useState({name:"",phone:"",email:"",status:"warm",source:"facebook",notes:"",followUp:"",assignedTo:cu.id,project:"nour",type:"شقة",qualified:false,visited:false,signed:false,quality:50});
+  const isDir=cu.role==="director",isMkt=cu.role==="marketing";
+  const srcL={facebook:"فيسبوك",instagram:"إنستجرام",google:"جوجل",referral:"إحالة",tiktok:"تيك توك",other:"أخرى"};
+  const sL={hot:"ساخن",warm:"دافئ",cold:"بارد"};
+  let clients=store.clients.filter(c=>{
+    if(!isDir&&!isMkt&&c.assignedTo!==cu.id)return false;
+    if(fSt!=="all"&&c.status!==fSt)return false;
+    if(fPr!=="all"&&c.project!==fPr)return false;
+    if(fDate&&!c.createdAt.startsWith(fDate))return false;
+    if(search&&!c.name.includes(search)&&!c.phone.includes(search))return false;
+    return true;
+  });
+  const openAdd=()=>{setForm({name:"",phone:"",email:"",status:"warm",source:"facebook",notes:"",followUp:"",assignedTo:cu.id,project:"nour",type:"شقة",qualified:false,visited:false,signed:false,quality:50});setEditId(null);setShowAdd(true);};
+  const save=()=>{
+    if(!form.name||!form.phone)return;
+    if(!editId&&store.clients.find(c=>c.phone===form.phone)){alert("هذا الهاتف مسجل مسبقاً");return;}
+    let cls;if(editId){cls=store.clients.map(c=>c.id===editId?{...c,...form}:c);}
+    else{const nc={...form,id:gid("c"),createdAt:NOW(),interactions:0,lastContact:TODAY};cls=[...store.clients,nc];DB.logs.unshift({id:gid("l"),uid:cu.id,uname:cu.name,action:"تسجيل عميل",target:form.name,time:NOW(),type:"client"});DB.notifs.unshift({id:gid("n"),title:"عميل جديد",msg:`${form.name}`,time:NOW(),read:false,type:"client",roles:["director","marketing"],link:"clients",pri:"normal"});}
+    DB.clients=cls;update({clients:cls,logs:DB.logs,notifs:DB.notifs});setShowAdd(false);
+  };
+  const del=id=>{if(!confirm("حذف العميل؟"))return;const cls=store.clients.filter(c=>c.id!==id);DB.clients=cls;update({clients:cls});};
+  const exportCSV=()=>{const rows=[["الاسم","الهاتف","الحالة","المشروع","النوع","الجودة","مؤهل","زار","وقّع","تاريخ التسجيل"]];clients.forEach(c=>rows.push([c.name,c.phone,sL[c.status],PROJ[c.project]||"",c.type,c.quality,c.qualified?"نعم":"لا",c.visited?"نعم":"لا",c.signed?"نعم":"لا",fmtD(c.createdAt)]));const csv=rows.map(r=>r.join(",")).join("\n");const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="clients.csv";a.click();};
+  const addGrp=()=>{if(!ng.name.trim())return;const g={id:gid("g"),name:ng.name,color:ng.color,by:cu.id};DB.groups.push(g);update({groups:[...store.groups,g]});setShowGrp(false);setNG({name:"",color:"#3B82F6"});};
+  return(
+    <div>
+      <div className="ph">
+        <div><div className="pt">العملاء</div><div className="ps">{clients.length} عميل من {store.clients.length}</div></div>
+        <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+          {(isDir||isMkt)&&<button className="btn bs bsm" onClick={exportCSV}><Ic n="dl" s={13}/> تصدير</button>}
+          {(isDir||isMkt)&&<button className="btn bs bsm" onClick={()=>setShowGrp(true)}><Ic n="tag" s={13}/> قسم جديد</button>}
+          <button className="btn bp" onClick={openAdd}><Ic n="plus" s={14}/> عميل جديد</button>
+        </div>
+      </div>
+      <div className="sg" style={{gridTemplateColumns:"repeat(5,1fr)"}}>
+        {[{l:"الكل",v:store.clients.length,c:"#0A3D62"},{l:"ساخن",v:store.clients.filter(c=>c.status==="hot").length,c:"#DC2626"},{l:"دافئ",v:store.clients.filter(c=>c.status==="warm").length,c:"#D97706"},{l:"زاروا",v:store.clients.filter(c=>c.visited).length,c:"#7C3AED"},{l:"وقّعوا",v:store.clients.filter(c=>c.signed).length,c:"#059669"}].map((s,i)=>(
+          <div key={i} className="sc" onClick={()=>i===1?setFSt("hot"):i===2?setFSt("warm"):setFSt("all")}><div style={{fontSize:22,fontWeight:800,color:s.c}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>
+        ))}
+      </div>
+      <div style={{display:"flex",gap:8,marginBottom:14,flexWrap:"wrap",alignItems:"center"}}>
+        <div style={{position:"relative",flex:1,minWidth:160}}><input className="fi" style={{paddingRight:30}} placeholder="بحث..." value={search} onChange={e=>setSearch(e.target.value)}/><span style={{position:"absolute",right:9,top:"50%",transform:"translateY(-50%)",color:"var(--fnt)"}}><Ic n="search" s={13}/></span></div>
+        <select className="fi fsel" style={{width:110}} value={fSt} onChange={e=>setFSt(e.target.value)}><option value="all">كل الحالات</option><option value="hot">ساخن</option><option value="warm">دافئ</option><option value="cold">بارد</option></select>
+        <select className="fi fsel" style={{width:120}} value={fPr} onChange={e=>setFPr(e.target.value)}><option value="all">كل المشاريع</option>{Object.entries(PROJ).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
+        <input className="fi" type="date" style={{width:140}} value={fDate} onChange={e=>setFDate(e.target.value)}/>
+      </div>
+      <div style={{display:"flex",gap:5,marginBottom:12,flexWrap:"wrap"}}>{store.groups.map(g=><button key={g.id} className="b" style={{cursor:"pointer",background:g.color+"20",color:g.color,border:`1px solid ${g.color}40`,padding:"3px 11px",borderRadius:99}}>{g.name}</button>)}</div>
+      <div className="card"><div className="tw"><table>
+        <thead><tr>{["العميل","الهاتف","الحالة","المشروع","جودة","مؤهل","زار","تاريخ التسجيل","إجراءات"].map(c=><th key={c}>{c}</th>)}</tr></thead>
+        <tbody>{clients.length===0?<tr><td colSpan={9} style={{textAlign:"center",padding:32,color:"var(--mut)"}}>لا توجد نتائج</td></tr>:clients.map(c=>{
+          const asgn=store.users.find(u=>u.id===c.assignedTo);
+          return(<tr key={c.id}>
+            <td><div style={{fontWeight:700,cursor:"pointer",color:"var(--p)"}} onClick={()=>{setDetail({type:"client",data:c});setTab("client_detail");}}>{c.name}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{asgn?.name||"—"}</div></td>
+            <td style={{direction:"ltr",textAlign:"right",fontSize:12}}>{c.phone}</td>
+            <td><span className={`b b${c.status[0]}`}>{sL[c.status]}</span></td>
+            <td style={{fontSize:12}}>{PROJ[c.project]||"—"}</td>
+            <td><div style={{display:"flex",alignItems:"center",gap:5}}><div className="pb" style={{width:44}}><div className="pf" style={{width:`${c.quality}%`,background:c.quality>70?"#059669":c.quality>40?"#D97706":"#DC2626"}}/></div><span style={{fontSize:11,fontWeight:700}}>{c.quality}%</span></div></td>
+            <td><span className={`b ${c.qualified?"bav":"brj"}`}>{c.qualified?"✓":"✗"}</span></td>
+            <td><span className={`b ${c.visited?"bav":"brj"}`}>{c.visited?"✓":"✗"}</span></td>
+            <td style={{fontSize:11.5,whiteSpace:"nowrap"}}>{fmtD(c.createdAt)}</td>
+            <td><div style={{display:"flex",gap:4}}><button className="btn bs bsm bic" onClick={()=>{setForm({...c});setEditId(c.id);setShowAdd(true);}}><Ic n="edit" s={12}/></button><button className="btn bd bsm bic" onClick={()=>del(c.id)}><Ic n="trash" s={12}/></button></div></td>
+          </tr>);
+        })}</tbody>
+      </table></div></div>
+      {showAdd&&(<div className="ov" onClick={e=>e.target===e.currentTarget&&setShowAdd(false)}><div className="modal ml">
+        <div className="mh"><span className="mt">{editId?"تعديل العميل":"عميل جديد"}</span><button className="btn bs bsm bic" onClick={()=>setShowAdd(false)}><Ic n="x" s={14}/></button></div>
+        <div className="mb">
+          <div className="fg2"><div className="fg"><label className="fl">الاسم *</label><input className="fi" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div><div className="fg"><label className="fl">الهاتف *</label><input className="fi" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div></div>
+          <div className="fg2"><div className="fg"><label className="fl">البريد</label><input className="fi" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div><div className="fg"><label className="fl">المصدر</label><select className="fi fsel" value={form.source} onChange={e=>setForm({...form,source:e.target.value})}>{Object.entries(srcL).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div></div>
+          <div className="fg3"><div className="fg"><label className="fl">الحالة</label><select className="fi fsel" value={form.status} onChange={e=>setForm({...form,status:e.target.value})}><option value="hot">ساخن</option><option value="warm">دافئ</option><option value="cold">بارد</option></select></div><div className="fg"><label className="fl">المشروع</label><select className="fi fsel" value={form.project} onChange={e=>setForm({...form,project:e.target.value})}>{Object.entries(PROJ).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div><div className="fg"><label className="fl">النوع</label><select className="fi fsel" value={form.type} onChange={e=>setForm({...form,type:e.target.value})}>{UTYPES.map(t=><option key={t} value={t}>{t}</option>)}</select></div></div>
+          <div className="fg2"><div className="fg"><label className="fl">موعد المتابعة</label><input className="fi" type="date" value={form.followUp} onChange={e=>setForm({...form,followUp:e.target.value})}/></div><div className="fg"><label className="fl">الجودة (0-100)</label><input className="fi" type="number" min={0} max={100} value={form.quality} onChange={e=>setForm({...form,quality:+e.target.value})}/></div></div>
+          <div className="fg3"><div className="fg"><label className="fl">مؤهل؟</label><select className="fi fsel" value={form.qualified?"y":"n"} onChange={e=>setForm({...form,qualified:e.target.value==="y"})}><option value="y">مؤهل</option><option value="n">غير مؤهل</option></select></div><div className="fg"><label className="fl">زار المكتب؟</label><select className="fi fsel" value={form.visited?"y":"n"} onChange={e=>setForm({...form,visited:e.target.value==="y"})}><option value="y">نعم</option><option value="n">لا</option></select></div><div className="fg"><label className="fl">وقّع عقد؟</label><select className="fi fsel" value={form.signed?"y":"n"} onChange={e=>setForm({...form,signed:e.target.value==="y"})}><option value="y">نعم</option><option value="n">لا</option></select></div></div>
+          <div className="fg"><label className="fl">ملاحظات</label><textarea className="fi" rows={2} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/></div>
+        </div>
+        <div className="mf"><button className="btn bs" onClick={()=>setShowAdd(false)}>إلغاء</button><button className="btn bp" onClick={save}><Ic n="check" s={13}/> حفظ</button></div>
+      </div></div>)}
+      {showGrp&&(<div className="ov" onClick={e=>e.target===e.currentTarget&&setShowGrp(false)}><div className="modal" style={{maxWidth:380}}>
+        <div className="mh"><span className="mt">قسم جديد</span><button className="btn bs bsm bic" onClick={()=>setShowGrp(false)}><Ic n="x" s={14}/></button></div>
+        <div className="mb"><div className="fg"><label className="fl">اسم القسم</label><input className="fi" placeholder="مثال: عملاء مميزون" value={ng.name} onChange={e=>setNG({...ng,name:e.target.value})}/></div><div className="fg"><label className="fl">اللون</label><input className="fi" type="color" value={ng.color} onChange={e=>setNG({...ng,color:e.target.value})} style={{height:40,padding:4}}/></div></div>
+        <div className="mf"><button className="btn bs" onClick={()=>setShowGrp(false)}>إلغاء</button><button className="btn bp" onClick={addGrp}><Ic n="check" s={13}/> إضافة</button></div>
+      </div></div>)}
+    </div>
+  );
+}
+
+function ClientDetail({client:cli,store,cu,onBack,update}){
+  const [atab,setAtab]=useState("overview");const [comment,setComment]=useState("");
+  const asgn=store.users.find(u=>u.id===cli.assignedTo);
+  const logs=store.logs.filter(a=>a.target?.includes(cli.name));
+  const srcL={facebook:"فيسبوك",instagram:"إنستجرام",google:"جوجل",referral:"إحالة",tiktok:"تيك توك",other:"أخرى"};
+  const addComment=()=>{if(!comment.trim())return;const lg={id:gid("l"),uid:cu.id,uname:cu.name,action:`تعليق: ${comment}`,target:cli.name,time:NOW(),type:"comment"};DB.logs.unshift(lg);update({logs:[lg,...store.logs]});setComment("");};
+  return(
+    <div>
+      <div className="ph">
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <button className="btn bs bic" onClick={onBack}><Ic n="cr" s={17}/></button>
+          <div style={{width:42,height:42,borderRadius:12,background:"#EFF6FF",color:"#0A3D62",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:17}}>{cli.name[0]}</div>
+          <div><div className="pt">{cli.name}</div><div style={{display:"flex",gap:6,marginTop:3}}><span className={`b b${cli.status[0]}`}>{cli.status==="hot"?"ساخن":cli.status==="warm"?"دافئ":"بارد"}</span>{cli.visited&&<span className="b bav">✓ زار المكتب</span>}{cli.signed&&<span className="b big">✓ وقّع عقد</span>}</div></div>
+        </div>
+        <a href={`tel:${cli.phone}`} className="btn bok bsm"><Ic n="phone" s={13}/> اتصال</a>
+      </div>
+      <div className="tabs">{[["overview","نظرة عامة"],["timeline","التاريخ"],["comments","تعليقات"]].map(([v,l])=><button key={v} className={`tab ${atab===v?"act":""}`} onClick={()=>setAtab(v)}>{l}</button>)}</div>
+      {atab==="overview"&&(
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
+          <div className="card"><div className="ch"><span className="ct">بيانات العميل</span></div><div className="cb" style={{display:"flex",flexDirection:"column",gap:8}}>
+            {[["الهاتف",cli.phone],["البريد",cli.email||"—"],["المشروع",PROJ[cli.project]||"—"],["النوع",cli.type||"—"],["المصدر",srcL[cli.source]||cli.source],["مسؤول المبيعات",asgn?.name||"—"],["أول تواصل",fmtD(cli.createdAt)],["آخر تواصل",fmtD(cli.lastContact)||"—"],["عدد التواصلات",cli.interactions||0],["موعد المتابعة",fmtD(cli.followUp)||"—"]].map(([k,v])=>(
+              <div key={k} style={{display:"flex",justifyContent:"space-between",padding:"5px 0",borderBottom:"1px solid var(--brd)"}}><span style={{fontSize:12,color:"var(--mut)",fontWeight:600}}>{k}</span><span style={{fontSize:12.5,fontWeight:700}}>{v}</span></div>
+            ))}
+          </div></div>
+          <div className="card"><div className="ch"><span className="ct">جودة العميل</span></div><div className="cb">
+            <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}><span style={{fontSize:12.5,fontWeight:600}}>نسبة الجودة</span><span style={{fontSize:22,fontWeight:800,color:cli.quality>70?"#059669":cli.quality>40?"#D97706":"#DC2626"}}>{cli.quality}%</span></div>
+            <div className="pb" style={{height:7,marginBottom:14}}><div className="pf" style={{width:`${cli.quality}%`,background:cli.quality>70?"#059669":cli.quality>40?"#D97706":"#DC2626"}}/></div>
+            {[["مؤهل",cli.qualified],["زار المكتب",cli.visited],["وقّع عقد",cli.signed]].map(([l,v])=>(
+              <div key={l} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"6px 0",borderBottom:"1px solid var(--brd)"}}><span style={{fontSize:12.5}}>{l}</span><span className={`b ${v?"bav":"brj"}`}>{v?"✓ نعم":"✗ لا"}</span></div>
+            ))}
+          </div></div>
+        </div>
+      )}
+      {atab==="timeline"&&(
+        <div className="card"><div className="ch"><span className="ct">تاريخ التواصل الكامل</span></div><div className="cb"><div className="tl">
+          {[{time:cli.createdAt,txt:`تسجيل العميل بواسطة ${asgn?.name||"مبيعات"}`,ic:"users",c:"#0A3D62"},...(cli.visited?[{time:cli.lastContact,txt:"زيارة المكتب",ic:"build",c:"#7C3AED"}]:[]),...(cli.signed?[{time:cli.lastContact,txt:"توقيع العقد",ic:"check",c:"#059669"}]:[]),...logs.slice(0,5).map(lg=>({time:lg.time,txt:lg.action,ic:"act",c:"#64748B"}))].sort((a,b)=>new Date(b.time)-new Date(a.time)).map((ev,i)=>(
+            <div key={i} className="tli"><div className="tld" style={{background:ev.c}}><Ic n={ev.ic} s={13}/></div><div style={{flex:1,paddingTop:5}}><div style={{fontSize:12.5,fontWeight:600}}>{ev.txt}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{fmtD(ev.time)} — {fmtT(ev.time)}</div></div></div>
+          ))}
+        </div></div></div>
+      )}
+      {atab==="comments"&&(
+        <div className="card"><div className="ch"><span className="ct">التعليقات الداخلية</span></div><div className="cb">
+          <div style={{display:"flex",gap:8,marginBottom:14}}><input className="fi" style={{flex:1}} placeholder="تعليق داخلي..." value={comment} onChange={e=>setComment(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addComment()}/><button className="btn bp" onClick={addComment}><Ic n="send" s={13}/></button></div>
+          {logs.slice(0,8).map((lg,i)=>(
+            <div key={i} style={{padding:"9px 0",borderBottom:"1px solid var(--brd)",display:"flex",gap:9,alignItems:"flex-start"}}>
+              <div style={{width:28,height:28,borderRadius:7,background:"var(--bg)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontWeight:700,fontSize:12,color:"var(--p)"}}>{lg.uname?.[0]}</div>
+              <div style={{flex:1}}><div style={{fontSize:12.5,fontWeight:600}}>{lg.uname}</div><div style={{fontSize:12.5,margin:"2px 0"}}>{lg.action}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{fmtD(lg.time)} {fmtT(lg.time)}</div></div>
+            </div>
+          ))}
+        </div></div>
+      )}
+    </div>
+  );
+}
+
+function UnitsPage({store,cu,update,setDetail,setTab}){
+  const [fSt,setFSt]=useState("all");const [fPr,setFPr]=useState("all");const [sort,setSort]=useState("price_asc");const [view,setView]=useState("grid");
+  const [showAdd,setShowAdd]=useState(false);const [editId,setEId]=useState(null);
+  const [form,setForm]=useState({code:"",project:"nour",type:"شقة",rooms:3,area:120,floor:1,price:2000000,status:"available",owner:"",notes:"",featured:false,important:false,adBudget:0,assignedTo:""});
+  const isDir=cu.role==="director",isMkt=cu.role==="marketing",isData=cu.role==="data_entry";
+  const statusC={available:"#059669",reserved:"#D97706",sold:"#DC2626"};const statusL={available:"متاحة",reserved:"محجوزة",sold:"مباعة"};
+  let units=store.units.filter(u=>{if(cu.role==="sales"&&u.status==="sold")return false;if(fSt==="company")return u.project==="company";if(fSt!=="all"&&u.status!==fSt)return false;if(fPr!=="all"&&u.project!==fPr)return false;return true;}).sort((a,b)=>sort==="price_asc"?a.price-b.price:sort==="price_desc"?b.price-a.price:sort==="area_asc"?a.area-b.area:sort==="area_desc"?b.area-a.area:new Date(b.createdAt)-new Date(a.createdAt));
+  const openAdd=()=>{setForm({code:`U-${Date.now().toString().slice(-6)}`,project:"nour",type:"شقة",rooms:3,area:120,floor:1,price:2000000,status:"available",owner:"",notes:"",featured:false,important:false,adBudget:0,assignedTo:""});setEId(null);setShowAdd(true);};
+  const save=()=>{if(!form.code||!form.project)return;let uts;if(editId){uts=store.units.map(u=>u.id===editId?{...u,...form}:u);}else{if(store.units.find(u=>u.code===form.code)){alert("كود موجود");return;}uts=[...store.units,{...form,id:gid("u"),createdAt:NOW()}];}DB.units=uts;update({units:uts});setShowAdd(false);};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">الوحدات العقارية</div><div className="ps">{units.length} وحدة</div></div><div style={{display:"flex",gap:7}}><button className="btn bs bsm bic" onClick={()=>setView(view==="grid"?"list":"grid")}><Ic n={view==="grid"?"act":"build"} s={14}/></button>{(isDir||isMkt||isData)&&<button className="btn bp" onClick={openAdd}><Ic n="plus" s={14}/> وحدة جديدة</button>}</div></div>
+      <div style={{display:"flex",gap:8,marginBottom:14,flexWrap:"wrap"}}>
+        <div className="tabs" style={{marginBottom:0}}>{[["all","الكل"],["available","متاحة"],["reserved","محجوزة"],["company","الشركة"],...(isDir||isMkt?[["sold","مباعة"]]:[])] .map(([v,l])=><button key={v} className={`tab ${fSt===v?"act":""}`} onClick={()=>setFSt(v)}>{l}</button>)}</div>
+        <select className="fi fsel" style={{width:120}} value={fPr} onChange={e=>setFPr(e.target.value)}><option value="all">كل المشاريع</option>{Object.entries(PROJ).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
+        <select className="fi fsel" style={{width:130}} value={sort} onChange={e=>setSort(e.target.value)}><option value="price_asc">السعر ↑</option><option value="price_desc">السعر ↓</option><option value="area_asc">المساحة ↑</option><option value="area_desc">المساحة ↓</option><option value="date">الأحدث</option></select>
+      </div>
+      {units.filter(u=>u.featured).length>0&&(<div style={{marginBottom:14}}><div style={{fontSize:12.5,fontWeight:700,marginBottom:8}}>⭐ الوحدات المميزة</div><div style={{display:"flex",gap:9,overflowX:"auto",paddingBottom:4}}>{units.filter(u=>u.featured).map(u=>(<div key={u.id} style={{background:"linear-gradient(135deg,#0A3D62,#1A5F9E)",borderRadius:12,padding:"12px 16px",color:"#fff",minWidth:180,cursor:"pointer",flexShrink:0}} onClick={()=>{setDetail({type:"unit",data:u});setTab("unit_detail");}}><div style={{fontSize:13,fontWeight:700,marginBottom:3}}>{u.code}</div><div style={{fontSize:11.5,opacity:.8}}>{PROJ[u.project]} — {u.type}</div><div style={{fontSize:15,fontWeight:800,marginTop:7}}>{fmt(u.price)} ج.م</div></div>))}</div></div>)}
+      {view==="grid"?(
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(230px,1fr))",gap:12}}>
+          {units.map(u=>(
+            <div key={u.id} className="uc" onClick={()=>{setDetail({type:"unit",data:u});setTab("unit_detail");}}>
+              <div className="uci"><Ic n="build" s={32}/>
+                <div className="ucb">{u.featured&&<span style={{background:"#F59E0B",color:"#fff",fontSize:10,fontWeight:700,padding:"2px 7px",borderRadius:99}}>⭐ مميز</span>}{u.important&&<span style={{background:"#EF4444",color:"#fff",fontSize:10,fontWeight:700,padding:"2px 7px",borderRadius:99}}>🔥 مهم</span>}{u.project==="company"&&<span style={{background:"#7C3AED",color:"#fff",fontSize:10,fontWeight:700,padding:"2px 7px",borderRadius:99}}>🏢 شركة</span>}</div>
+                <div style={{position:"absolute",bottom:0,left:0,right:0,height:3,background:statusC[u.status]||"#94A3B8"}}/>
+              </div>
+              <div style={{padding:13}}>
+                <div style={{display:"flex",justifyContent:"space-between",marginBottom:6}}><div style={{fontWeight:800,fontSize:13}}>{u.code}</div><span className="b" style={{background:(statusC[u.status]||"#94A3B8")+"20",color:statusC[u.status]||"#94A3B8"}}>{statusL[u.status]||u.status}</span></div>
+                <div style={{fontSize:12,color:"var(--mut)",marginBottom:8}}>{PROJ[u.project]} — {u.type}</div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6,marginBottom:10}}>{[[u.rooms,"غرف"],[`${u.area}م`,"مساحة"],[u.floor,"دور"]].map(([v,k])=>(<div key={k} style={{textAlign:"center",background:"var(--bg)",borderRadius:7,padding:"4px 2px"}}><div style={{fontSize:12,fontWeight:700}}>{v}</div><div style={{fontSize:10,color:"var(--fnt)"}}>{k}</div></div>))}</div>
+                <div style={{fontWeight:800,fontSize:13,color:"var(--p)"}}>{fmt(u.price)} ج.م</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ):(
+        <div className="card"><div className="tw"><table>
+          <thead><tr>{["الكود","المشروع","النوع","الغرف","المساحة","السعر","الحالة","إجراءات"].map(c=><th key={c}>{c}</th>)}</tr></thead>
+          <tbody>{units.map(u=>(
+            <tr key={u.id}>
+              <td><span style={{fontWeight:700,color:"var(--p)",cursor:"pointer"}} onClick={()=>{setDetail({type:"unit",data:u});setTab("unit_detail");}}>{u.code}</span></td>
+              <td style={{fontSize:12}}>{PROJ[u.project]}</td><td style={{fontSize:12}}>{u.type}</td><td style={{textAlign:"center"}}>{u.rooms}</td><td style={{fontSize:12}}>{u.area} م²</td><td style={{fontWeight:700}}>{fmt(u.price)} ج.م</td>
+              <td><span className="b" style={{background:(statusC[u.status]||"#94A3B8")+"20",color:statusC[u.status]||"#94A3B8"}}>{statusL[u.status]||u.status}</span></td>
+              <td>{(isDir||isMkt||isData)&&<button className="btn bs bsm bic" onClick={()=>{setForm({...u});setEId(u.id);setShowAdd(true);}}><Ic n="edit" s={12}/></button>}</td>
+            </tr>
+          ))}</tbody>
+        </table></div></div>
+      )}
+      {showAdd&&(<div className="ov" onClick={e=>e.target===e.currentTarget&&setShowAdd(false)}><div className="modal ml">
+        <div className="mh"><span className="mt">{editId?"تعديل الوحدة":"وحدة جديدة"}</span><button className="btn bs bsm bic" onClick={()=>setShowAdd(false)}><Ic n="x" s={14}/></button></div>
+        <div className="mb">
+          <div className="fg2"><div className="fg"><label className="fl">كود الوحدة *</label><input className="fi" value={form.code} onChange={e=>setForm({...form,code:e.target.value})}/></div><div className="fg"><label className="fl">المشروع *</label><select className="fi fsel" value={form.project} onChange={e=>setForm({...form,project:e.target.value})}>{Object.entries(PROJ).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div></div>
+          <div className="fg3"><div className="fg"><label className="fl">النوع</label><select className="fi fsel" value={form.type} onChange={e=>setForm({...form,type:e.target.value})}>{UTYPES.map(t=><option key={t} value={t}>{t}</option>)}</select></div><div className="fg"><label className="fl">الغرف</label><input className="fi" type="number" value={form.rooms} onChange={e=>setForm({...form,rooms:+e.target.value})}/></div><div className="fg"><label className="fl">الدور</label><input className="fi" type="number" value={form.floor} onChange={e=>setForm({...form,floor:+e.target.value})}/></div></div>
+          <div className="fg2"><div className="fg"><label className="fl">المساحة (م²)</label><input className="fi" type="number" value={form.area} onChange={e=>setForm({...form,area:+e.target.value})}/></div><div className="fg"><label className="fl">السعر (ج.م)</label><input className="fi" type="number" value={form.price} onChange={e=>setForm({...form,price:+e.target.value})}/></div></div>
+          <div className="fg3"><div className="fg"><label className="fl">الحالة</label><select className="fi fsel" value={form.status} onChange={e=>setForm({...form,status:e.target.value})}><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></div><div className="fg"><label className="fl">ميزانية الإعلانات</label><input className="fi" type="number" value={form.adBudget} onChange={e=>setForm({...form,adBudget:+e.target.value})}/></div><div className="fg"><label className="fl">مميزة</label><select className="fi fsel" value={form.featured?"y":"n"} onChange={e=>setForm({...form,featured:e.target.value==="y"})}><option value="y">نعم</option><option value="n">لا</option></select></div></div>
+          <div className="fg"><label className="fl">المالك</label><input className="fi" value={form.owner} onChange={e=>setForm({...form,owner:e.target.value})}/></div>
+          <div className="fg"><label className="fl">رفع صور</label><label className="uz" style={{padding:"12px"}}><Ic n="upload" s={18}/><span style={{fontSize:12.5}}>رفع صور أو فيديو</span><input type="file" style={{display:"none"}} multiple accept="image/*,video/*"/></label></div>
+        </div>
+        <div className="mf"><button className="btn bs" onClick={()=>setShowAdd(false)}>إلغاء</button><button className="btn bp" onClick={save}><Ic n="check" s={13}/> حفظ</button></div>
+      </div></div>)}
+    </div>
+  );
+}
+
+function UnitDetail({unit:u,store,cu,onBack,update}){
+  const [upSt,setUpSt]=useState(null);const [comment,setComment]=useState("");
+  const asgn=store.users.find(us=>us.id===u.assignedTo);
+  const files=store.files.filter(f=>f.linkedTo===u.id);
+  const statusC={available:"#059669",reserved:"#D97706",sold:"#DC2626"};
+  const handleUpload=e=>{const f=e.target.files[0];if(!f)return;setUpSt(`جاري رفع: ${f.name}...`);setTimeout(()=>{const nf={id:gid("f"),name:f.name,size:`${(f.size/1048576).toFixed(1)} MB`,type:f.type.includes("image")?"image":"video",date:NOW(),by:cu.id,linkedTo:u.id,status:"pending",folder:PROJ[u.project]};DB.files.push(nf);update({files:[...store.files,nf]});setUpSt(`✓ تم رفع ${f.name}`);},1000);};
+  return(
+    <div>
+      <div className="ph">
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <button className="btn bs bic" onClick={onBack}><Ic n="cr" s={17}/></button>
+          <div><div style={{display:"flex",alignItems:"center",gap:8}}><div className="pt">{u.code}</div>{u.featured&&<span className="b bav">⭐ مميزة</span>}{u.important&&<span className="b" style={{background:"#FEE2E2",color:"#DC2626"}}>🔥 مهمة</span>}</div><span className="b" style={{background:(statusC[u.status]||"#94A3B8")+"20",color:statusC[u.status]||"#94A3B8",marginTop:4}}>{u.status==="available"?"متاحة":u.status==="reserved"?"محجوزة":"مباعة"}</span></div>
+        </div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
+        <div className="card"><div className="ch"><span className="ct">بيانات الوحدة</span></div><div className="cb" style={{display:"flex",flexDirection:"column",gap:8}}>
+          {[["المشروع",PROJ[u.project]],["النوع",u.type],["الغرف",u.rooms],["المساحة",`${u.area} م²`],["الدور",u.floor],["السعر",`${fmt(u.price)} ج.م`],["المالك",u.owner||"—"],["مسؤول المبيعات",asgn?.name||"—"],["ميزانية الإعلانات",`${fmt(u.adBudget)} ج.م`]].map(([k,v])=>(
+            <div key={k} style={{display:"flex",justifyContent:"space-between",padding:"5px 0",borderBottom:"1px solid var(--brd)"}}><span style={{fontSize:12,color:"var(--mut)",fontWeight:600}}>{k}</span><span style={{fontSize:12.5,fontWeight:700}}>{v}</span></div>
+          ))}
+        </div></div>
+        <div style={{display:"flex",flexDirection:"column",gap:14}}>
+          <div className="card"><div className="ch"><span className="ct">رفع ملفات</span></div><div className="cb"><label className="uz"><Ic n="upload" s={20}/><div style={{fontSize:13,fontWeight:600}}>رفع صور أو فيديو</div><input type="file" style={{display:"none"}} onChange={handleUpload} multiple accept="image/*,video/*"/></label>{upSt&&<div style={{marginTop:9,padding:"7px 11px",background:"#DCFCE7",color:"#059669",borderRadius:7,fontSize:12.5}}>{upSt}</div>}</div></div>
+          <div className="card"><div className="ch"><span className="ct">الملفات</span></div>{files.length===0?<div style={{padding:18,textAlign:"center",color:"var(--mut)",fontSize:12.5}}>لا توجد ملفات</div>:<div>{files.map(f=><div key={f.id} style={{padding:"9px 14px",borderBottom:"1px solid var(--brd)",display:"flex",gap:9,alignItems:"center"}}><Ic n={f.type==="image"?"cam":"video"} s={14}/><div style={{flex:1}}><div style={{fontSize:12.5,fontWeight:600}}>{f.name}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{f.size}</div></div><span className={`b ${f.status==="approved"?"bav":"bpd"}`}>{f.status==="approved"?"موافق":"قيد المراجعة"}</span></div>)}</div>}</div>
+        </div>
+      </div>
+      <div className="card" style={{marginTop:14}}><div className="ch"><span className="ct">ملاحظات</span></div><div className="cb">
+        <div style={{display:"flex",gap:8,marginBottom:12}}><input className="fi" style={{flex:1}} placeholder="اكتب ملاحظة..." value={comment} onChange={e=>setComment(e.target.value)} onKeyDown={e=>e.key==="Enter"&&comment.trim()&&(DB.logs.unshift({id:gid("l"),uid:cu.id,uname:cu.name,action:`ملاحظة: ${comment}`,target:u.code,time:NOW(),type:"comment"}),update({logs:DB.logs}),setComment(""))}/><button className="btn bp" onClick={()=>{if(comment.trim()){DB.logs.unshift({id:gid("l"),uid:cu.id,uname:cu.name,action:`ملاحظة: ${comment}`,target:u.code,time:NOW(),type:"comment"});update({logs:DB.logs});setComment("");}}}><Ic n="send" s={13}/></button></div>
+        <div style={{background:"var(--bg)",borderRadius:9,padding:"11px 13px",fontSize:12.5,color:"var(--mut)"}}>{u.notes||"لا توجد ملاحظات"}</div>
+      </div></div>
+    </div>
+  );
+}
+
+function TasksPage({store,cu,update}){
+  const [filt,setFilt]=useState("all");const [showAdd,setShowAdd]=useState(false);
+  const [form,setForm]=useState({title:"",desc:"",priority:"medium",status:"pending",to:"",due:TODAY,daily:false});
+  const isDir=cu.role==="director",isMkt=cu.role==="marketing";const canAssign=isDir||isMkt;
+  const myTasks=canAssign?store.tasks:store.tasks.filter(t=>t.to===cu.id);
+  const tasks=myTasks.filter(t=>filt==="all"||t.status===filt);
+  const pL={urgent:"عاجل",high:"مرتفع",medium:"متوسط",low:"منخفض"};const sL={pending:"معلقة",in_progress:"جارية",done:"مكتملة"};
+  const save=()=>{if(!form.title)return;const nt={...form,id:gid("t"),by:cu.id,startAt:null,endAt:null,notes:"",createdAt:NOW()};const ts=[...store.tasks,nt];DB.tasks=ts;update({tasks:ts});setShowAdd(false);setForm({title:"",desc:"",priority:"medium",status:"pending",to:"",due:TODAY,daily:false});};
+  const upd=(id,data)=>{const ts=store.tasks.map(t=>t.id===id?{...t,...data}:t);DB.tasks=ts;update({tasks:ts});};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">المهام</div><div className="ps">{tasks.length} مهمة</div></div>{canAssign&&<button className="btn bp" onClick={()=>setShowAdd(true)}><Ic n="plus" s={14}/> مهمة جديدة</button>}</div>
+      <div className="tabs">{[["all","الكل"],["pending","معلقة"],["in_progress","جارية"],["done","مكتملة"]].map(([v,l])=><button key={v} className={`tab ${filt===v?"act":""}`} onClick={()=>setFilt(v)}>{l}</button>)}</div>
+      <div className="card"><div className="tw"><table>
+        <thead><tr>{["المهمة","الأولوية","الحالة","المسؤول","بدأ","انتهى","الموعد","إجراءات"].map(c=><th key={c}>{c}</th>)}</tr></thead>
+        <tbody>{tasks.map(t=>{const asgn=store.users.find(u=>u.id===t.to);return(
+          <tr key={t.id}>
+            <td><div style={{fontWeight:700,fontSize:12.5}}>{t.title}</div><div style={{fontSize:11.5,color:"var(--fnt)"}}>{t.desc}</div>{t.notes&&<div style={{fontSize:11,color:"var(--p)",marginTop:2}}>📝 {t.notes}</div>}{t.daily&&<span className="b bav" style={{fontSize:9.5,marginTop:2}}>يومي</span>}</td>
+            <td><span className={`b b${t.priority[0]}`}>{pL[t.priority]}</span></td>
+            <td><span className={`b b${t.status[0]}`}>{sL[t.status]||t.status}</span></td>
+            <td style={{fontSize:12}}>{asgn?.name||"—"}</td>
+            <td style={{fontSize:11.5}}>{t.startAt?fmtT(t.startAt):"—"}</td>
+            <td style={{fontSize:11.5}}>{t.endAt?fmtT(t.endAt):"—"}</td>
+            <td style={{fontSize:12,whiteSpace:"nowrap"}}>{fmtD(t.due)}</td>
+            <td><div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
+              {t.status==="pending"&&t.to===cu.id&&<button className="btn bsm" style={{background:"#FEF3C7",color:"#D97706"}} onClick={()=>upd(t.id,{status:"in_progress",startAt:NOW()})}>بدء</button>}
+              {t.status==="in_progress"&&t.to===cu.id&&<button className="btn bsm bok" onClick={()=>{const n=prompt("ملاحظات الإنهاء؟")||"";upd(t.id,{status:"done",endAt:NOW(),notes:n});}}>إنهاء ✓</button>}
+              {t.status==="done"&&canAssign&&<button className="btn bsm bs" onClick={()=>upd(t.id,{status:"pending",startAt:null,endAt:null})}>إعادة</button>}
+              {canAssign&&<button className="btn bsm bd bic" onClick={()=>{if(confirm("حذف؟")){const ts=store.tasks.filter(tt=>tt.id!==t.id);DB.tasks=ts;update({tasks:ts});}}}><Ic n="trash" s={11}/></button>}
+            </div></td>
+          </tr>
+        );})}</tbody>
+      </table></div></div>
+      {showAdd&&(<div className="ov" onClick={e=>e.target===e.currentTarget&&setShowAdd(false)}><div className="modal">
+        <div className="mh"><span className="mt">مهمة جديدة</span><button className="btn bs bsm bic" onClick={()=>setShowAdd(false)}><Ic n="x" s={14}/></button></div>
+        <div className="mb">
+          <div className="fg"><label className="fl">عنوان المهمة *</label><input className="fi" value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></div>
+          <div className="fg"><label className="fl">الوصف</label><textarea className="fi" rows={2} value={form.desc} onChange={e=>setForm({...form,desc:e.target.value})}/></div>
+          <div className="fg2"><div className="fg"><label className="fl">الأولوية</label><select className="fi fsel" value={form.priority} onChange={e=>setForm({...form,priority:e.target.value})}>{Object.entries(pL).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div><div className="fg"><label className="fl">المسؤول</label><select className="fi fsel" value={form.to} onChange={e=>setForm({...form,to:e.target.value})}><option value="">اختر</option>{store.users.filter(u=>u.status==="approved").map(u=><option key={u.id} value={u.id}>{u.name} — {RM[u.role]?.lbl}</option>)}</select></div></div>
+          <div className="fg2"><div className="fg"><label className="fl">الموعد</label><input className="fi" type="date" value={form.due} onChange={e=>setForm({...form,due:e.target.value})}/></div><div className="fg"><label className="fl">مهمة يومية؟</label><select className="fi fsel" value={form.daily?"y":"n"} onChange={e=>setForm({...form,daily:e.target.value==="y"})}><option value="n">لا</option><option value="y">نعم</option></select></div></div>
+        </div>
+        <div className="mf"><button className="btn bs" onClick={()=>setShowAdd(false)}>إلغاء</button><button className="btn bp" onClick={save}><Ic n="check" s={13}/> حفظ</button></div>
+      </div></div>)}
+    </div>
+  );
+}
+
+function DirectorPortal({store,cu,update,setAlertText}){
+  const [chatOpen,setChatOpen]=useState(false);const [chatMsg,setChatMsg]=useState("");const [chatTo,setChatTo]=useState(null);const [thread,setThread]=useState([]);
+  const sales=store.users.filter(u=>u.role==="sales"&&u.status==="approved");
+  const pend=store.users.filter(u=>u.status==="pending").length;
+  const openChat=u=>{setChatTo(u);const msgs=(store.messages||[]).filter(m=>(m.from===cu.id&&m.to===u.id)||(m.from===u.id&&m.to===cu.id)).sort((a,b)=>new Date(a.time)-new Date(b.time));setThread(msgs);setChatOpen(true);};
+  const sendMsg=()=>{if(!chatMsg.trim()||!chatTo)return;const msg={id:gid("msg"),from:cu.id,to:chatTo.id,text:chatMsg,time:NOW(),read:false};DB.messages.push(msg);update({messages:[...(store.messages||[]),msg]});setThread(p=>[...p,msg]);setChatMsg("");};
+  const alerts=[sales.filter(u=>store.tasks.filter(t=>t.to===u.id&&t.status==="pending").length>2).length>0&&`موظفون لديهم مهام متراكمة`,store.clients.filter(c=>c.status==="hot"&&!c.visited).length>0&&`${store.clients.filter(c=>c.status==="hot"&&!c.visited).length} عملاء ساخنون لم يزوروا المكتب`,pend>0&&`${pend} طلبات حسابات تنتظر موافقتك`].filter(Boolean);
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">بوابة المدير العام</div><div className="ps">الرؤية الشاملة والتحكم الكامل</div></div></div>
+      <div className="aib">
+        <div className="aibt"><Ic n="spark" s={17}/> الملخص التنفيذي اليومي — IL</div>
+        <div className="aibx">{`الأداء العام مستقر. ${pend>0?`تنتظرك ${pend} موافقات. `:""}لديك ${store.clients.filter(c=>c.status==="hot").length} عملاء ساخنين.`}</div>
+        <div className="aits">
+          {alerts.map((a,i)=><div key={i} className="ait al" style={{cursor:"pointer"}} onClick={()=>setAlertText(a)}>⚠️ {a}</div>)}
+          <div className="ait" style={{cursor:"pointer"}} onClick={()=>{setChatTo({id:"il",name:"IL"});setThread([{id:0,from:"il",to:cu.id,text:"مرحباً! كيف أساعدك اليوم؟",time:NOW()}]);setChatOpen(true);}}>💬 محادثة مع IL</div>
+        </div>
+      </div>
+      <div className="sg">{[{l:"إجمالي العملاء",v:store.clients.length,c:"#0A3D62",ic:"users"},{l:"الوحدات المتاحة",v:store.units.filter(u=>u.status==="available").length,c:"#059669",ic:"build"},{l:"المهام المعلقة",v:store.tasks.filter(t=>t.status==="pending").length,c:"#D97706",ic:"clock"},{l:"إجمالي الليدز",v:fmt(store.campaigns.reduce((s,c)=>s+c.leads,0)),c:"#7C3AED",ic:"trend"}].map((s,i)=>(
+        <div key={i} className="sc"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}><div className="si-ic" style={{background:s.c}}><Ic n={s.ic} s={16}/></div><span style={{fontSize:10.5,fontWeight:600,padding:"2px 7px",borderRadius:99,background:"#DCFCE7",color:"#16A34A"}}>+12%</span></div><div style={{fontSize:22,fontWeight:800}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>
+      ))}</div>
+      <div className="card" style={{marginBottom:16}}><div className="ch"><span className="ct">تقييم أداء فريق المبيعات</span></div><div className="tw"><table>
+        <thead><tr>{["السيلز","عملاء اليوم","الصفقات","إنجاز المهام","الوحدات","KPI","تعليق","رسالة"].map(c=><th key={c}>{c}</th>)}</tr></thead>
+        <tbody>{sales.map(u=>{const cls=store.clients.filter(c=>c.assignedTo===u.id);const ts=store.tasks.filter(t=>t.to===u.id);const done=ts.filter(t=>t.status==="done").length;const pct=ts.length?Math.round((done/ts.length)*100):0;const uts=store.units.filter(u2=>u2.assignedTo===u.id);return(
+          <tr key={u.id}>
+            <td><div style={{fontWeight:700,fontSize:12.5}}>{u.name}</div><div style={{fontSize:11,color:"var(--fnt)"}}>{u.phone}</div></td>
+            <td style={{textAlign:"center",fontWeight:700}}>{cls.filter(c=>c.createdAt?.startsWith(TODAY)).length}</td>
+            <td style={{textAlign:"center"}}>{cls.filter(c=>c.signed).length}</td>
+            <td><div style={{display:"flex",alignItems:"center",gap:5}}><div className="pb" style={{width:50}}><div className="pf" style={{width:`${pct}%`,background:pct>70?"#059669":"#D97706"}}/></div><span style={{fontSize:11,fontWeight:700}}>{pct}%</span></div></td>
+            <td style={{textAlign:"center"}}>{uts.length}</td>
+            <td><span className={`b ${pct>70?"bav":pct>40?"bpd":"brj"}`}>{pct>70?"ممتاز":pct>40?"جيد":"ضعيف"}</span></td>
+            <td><button className="btn bsm bp" onClick={()=>{const c=prompt(`تعليق على ${u.name}:`);if(c)alert(`تم إرسال التعليق لـ ${u.name}`);}}>💬 تعليق</button></td>
+            <td><button className="btn bsm bs" onClick={()=>openChat(u)}>✉️</button></td>
+          </tr>
+        );})}</tbody>
+      </table></div></div>
+      <div className="card"><div className="ch"><span className="ct">ملخص الحملات</span></div><div className="cb" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12}}>
+        {store.campaigns.map(c=>(<div key={c.id} style={{background:"var(--bg)",borderRadius:10,padding:"12px 14px"}}>
+          <div style={{fontWeight:700,fontSize:12.5,marginBottom:5}}>{c.name}</div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:12,marginBottom:3}}><span style={{color:"var(--mut)"}}>الليدز</span><span style={{fontWeight:700}}>{c.leads}</span></div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:12}}><span style={{color:"var(--mut)"}}>الإنفاق</span><span style={{fontWeight:700}}>{fmt(c.spent)} ج.م</span></div>
+          <div className="pb" style={{marginTop:7}}><div className="pf" style={{width:`${Math.round((c.spent/c.budget)*100)}%`,background:"var(--p)"}}/></div>
+        </div>))}
+      </div></div>
+      {chatOpen&&chatTo&&(<div className="ov" onClick={e=>e.target===e.currentTarget&&setChatOpen(false)}><div className="modal" style={{maxWidth:480}}>
+        <div className="mh" style={{background:"linear-gradient(135deg,var(--p),var(--pl))",color:"#fff"}}><span style={{fontWeight:700,display:"flex",alignItems:"center",gap:7}}><Ic n="msg" s={15}/> محادثة مع {chatTo.name}</span><button onClick={()=>setChatOpen(false)} style={{background:"none",border:"none",color:"#fff",cursor:"pointer"}}><Ic n="x" s={14}/></button></div>
+        <div className="msgt">{thread.map((m,i)=>(<div key={i} className={`msgi ${m.from===cu.id?"me":""}`}><div style={{width:26,height:26,borderRadius:7,background:m.from===cu.id?"var(--p)":"var(--bg)",color:m.from===cu.id?"#fff":"var(--txt)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:11,flexShrink:0}}>{m.from==="il"?"IL":store.users.find(u=>u.id===m.from)?.name?.[0]||"?"}</div><div><div className={`msb ${m.from===cu.id?"me":"ot"}`}>{m.text||m.t||""}</div><div style={{fontSize:10,color:"var(--fnt)",marginTop:1}}>{fmtT(m.time)}</div></div></div>))}{thread.length===0&&<div style={{padding:24,textAlign:"center",color:"var(--mut)",fontSize:12.5}}>ابدأ المحادثة...</div>}</div>
+        <div style={{padding:"9px 13px",borderTop:"1px solid var(--brd)",display:"flex",gap:7}}><input className="fi" style={{flex:1}} placeholder="اكتب رسالتك..." value={chatMsg} onChange={e=>setChatMsg(e.target.value)} onKeyDown={e=>e.key==="Enter"&&sendMsg()}/><button className="btn bp" onClick={sendMsg}><Ic n="send" s={13}/></button></div>
+      </div></div>)}
+    </div>
+  );
+}
+
+function MarketingPortal({store}){
+  const [aiPrompt,setAP]=useState("");const [aiResult,setAR]=useState("");const [loading,setL]=useState(false);
+  const sales=store.users.filter(u=>u.role==="sales"&&u.status==="approved");
+  const generate=async()=>{if(!aiPrompt.trim())return;setL(true);await new Promise(r=>setTimeout(r,900));setAR(`🏡 ${aiPrompt}\n\n✅ أسعار تبدأ من 1.9 مليون ج.م\n✅ تقسيط مريح حتى 8 سنوات\n✅ موقع متميز في قلب القاهرة الجديدة\n📞 تواصل معنا الآن: 01000000000\n\n#عقارات #نور_سيتي #شقق_للبيع`);setL(false);};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">بوابة التسويق</div><div className="ps">إدارة الحملات والمحتوى</div></div></div>
+      <div className="sg">{[{l:"إجمالي الليدز",v:fmt(store.campaigns.reduce((s,c)=>s+c.leads,0)),c:"#7C3AED",ic:"trend"},{l:"مؤهلة",v:fmt(store.campaigns.reduce((s,c)=>s+c.qualified,0)),c:"#059669",ic:"target"},{l:"حملات نشطة",v:store.campaigns.filter(c=>c.status==="active").length,c:"#0A3D62",ic:"zap"},{l:"إجمالي الإنفاق",v:fmt(store.campaigns.reduce((s,c)=>s+c.spent,0))+" ج",c:"#D97706",ic:"chart"}].map((s,i)=>(<div key={i} className="sc"><div className="si-ic" style={{background:s.c}}><Ic n={s.ic} s={16}/></div><div style={{fontSize:22,fontWeight:800}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>))}</div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
+        <div className="card"><div className="ch"><span className="ct">مولد المحتوى — IL</span></div><div className="cb">
+          <div className="fg" style={{marginBottom:11}}><label className="fl">صف الوحدة أو الحملة</label><input className="fi" placeholder="مثال: شقق 3 غرف في نور سيتي..." value={aiPrompt} onChange={e=>setAP(e.target.value)}/></div>
+          <button className="btn bp" onClick={generate} disabled={loading} style={{width:"100%",justifyContent:"center",marginBottom:12}}><Ic n="spark" s={14}/> {loading?"جاري التوليد...":"توليد محتوى بـ IL"}</button>
+          {aiResult&&<div style={{background:"var(--bg)",borderRadius:10,padding:13,fontSize:12.5,lineHeight:1.8,whiteSpace:"pre-line",border:"1px solid var(--brd)"}}>{aiResult}<div style={{display:"flex",gap:7,marginTop:10}}><button className="btn bsm bp" onClick={()=>navigator.clipboard?.writeText(aiResult)}>نسخ</button><button className="btn bsm bs" onClick={()=>setAR("")}>مسح</button></div></div>}
+        </div></div>
+        <div className="card"><div className="ch"><span className="ct">أداء فريق المبيعات</span></div><div>{sales.map(u=>{const ts=store.tasks.filter(t=>t.to===u.id);const done=ts.filter(t=>t.status==="done").length;const pct=ts.length?Math.round((done/ts.length)*100):0;return(
+          <div key={u.id} style={{padding:"11px 16px",borderBottom:"1px solid var(--brd)"}}>
+            <div style={{display:"flex",justifyContent:"space-between",marginBottom:5}}><span style={{fontWeight:600,fontSize:12.5}}>{u.name}</span><span style={{fontSize:12,color:"var(--mut)"}}>{store.clients.filter(c=>c.assignedTo===u.id).length} عميل | {pct}% إنجاز</span></div>
+            <div className="pb"><div className="pf" style={{width:`${pct}%`,background:pct>70?"#059669":pct>40?"#D97706":"#DC2626"}}/></div>
+          </div>
+        );})}</div></div>
+      </div>
+    </div>
+  );
+}
+
+function SalesPortal({store,cu,setTab,setDetail}){
+  const myC=store.clients.filter(c=>c.assignedTo===cu.id);const myT=store.tasks.filter(t=>t.to===cu.id);
+  const hot=myC.filter(c=>c.status==="hot");const pending=myT.filter(t=>t.status==="pending");
+  const pct=myT.length?Math.round((myT.filter(t=>t.status==="done").length/myT.length)*100):0;
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">بوابتي</div><div className="ps">مرحباً {cu.name}! اليوم {fmtD(TODAY)}</div></div></div>
+      <div className="sg">{[{l:"عملائي",v:myC.length,c:"#0A3D62",ic:"users"},{l:"ساخنون",v:hot.length,c:"#DC2626",ic:"zap"},{l:"مهام اليوم",v:pending.length,c:"#D97706",ic:"clock"},{l:"إنجاز المهام",v:`${pct}%`,c:"#059669",ic:"target"}].map((s,i)=>(
+        <div key={i} className="sc"><div className="si-ic" style={{background:s.c}}><Ic n={s.ic} s={16}/></div><div style={{fontSize:22,fontWeight:800}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>
+      ))}</div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:14}}>
+        <div className="card"><div className="ch"><span className="ct">العملاء الساخنون</span><button className="btn bsm bp" onClick={()=>setTab("my_clients")}>الكل</button></div>
+          {hot.length===0?<div style={{padding:18,textAlign:"center",color:"var(--mut)",fontSize:12.5}}>لا يوجد عملاء ساخنون</div>:<div>{hot.slice(0,4).map(c=>(
+            <div key={c.id} style={{display:"flex",gap:10,alignItems:"center",padding:"10px 14px",borderBottom:"1px solid var(--brd)",cursor:"pointer"}} onClick={()=>{setDetail({type:"client",data:c});setTab("client_detail");}}>
+              <div style={{width:32,height:32,borderRadius:9,background:"#FEE2E2",color:"#DC2626",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,flexShrink:0}}>{c.name[0]}</div>
+              <div style={{flex:1}}><div style={{fontWeight:600,fontSize:12.5}}>{c.name}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{c.phone}</div></div>
+              <a href={`tel:${c.phone}`} className="btn bsm bok" onClick={e=>e.stopPropagation()}><Ic n="phone" s={12}/></a>
+            </div>
+          ))}</div>}
+        </div>
+        <div className="card"><div className="ch"><span className="ct">مهامي اليوم</span></div>
+          {pending.length===0?<div style={{padding:18,textAlign:"center",color:"var(--mut)",fontSize:12.5}}>🎉 لا توجد مهام معلقة!</div>:<div>{pending.slice(0,5).map(t=>(
+            <div key={t.id} style={{display:"flex",gap:9,alignItems:"center",padding:"9px 14px",borderBottom:"1px solid var(--brd)"}}>
+              <div style={{width:8,height:8,borderRadius:"50%",background:t.priority==="urgent"?"#DC2626":"#D97706",flexShrink:0}}/>
+              <div style={{flex:1}}><div style={{fontSize:12.5,fontWeight:600}}>{t.title}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{t.desc}</div></div>
+            </div>
+          ))}</div>}
+        </div>
+      </div>
+      <div className="card"><div className="ch"><span className="ct">الوحدات المتاحة</span><button className="btn bsm bp" onClick={()=>setTab("units")}>كل الوحدات</button></div>
+        <div className="cb" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(190px,1fr))",gap:10}}>
+          {store.units.filter(u=>u.status==="available").slice(0,6).map(u=>(
+            <div key={u.id} style={{background:"var(--bg)",borderRadius:10,padding:"12px 14px",cursor:"pointer",border:"1px solid var(--brd)"}} onClick={()=>{setDetail({type:"unit",data:u});setTab("unit_detail");}}>
+              <div style={{display:"flex",gap:5,marginBottom:5}}>{u.featured&&<span style={{fontSize:10}}>⭐</span>}{u.important&&<span style={{fontSize:10}}>🔥</span>}<span style={{fontSize:12.5,fontWeight:700}}>{u.code}</span></div>
+              <div style={{fontSize:11.5,color:"var(--mut)",marginBottom:5}}>{PROJ[u.project]} — {u.type} {u.rooms} غرف</div>
+              <div style={{fontWeight:800,fontSize:13,color:"var(--p)"}}>{fmt(u.price)} ج.م</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{marginTop:14,background:"var(--surf)",borderRadius:13,border:"1px solid var(--brd)",padding:"13px 16px",display:"flex",gap:10,alignItems:"center",justifyContent:"space-between"}}>
+        <div><div style={{fontWeight:700,fontSize:13.5}}>ملخص اليوم</div><div style={{fontSize:12,color:"var(--mut)",marginTop:2}}>سجّلت {myC.filter(c=>c.createdAt?.startsWith(TODAY)).length} عملاء جدد اليوم</div></div>
+        <div style={{display:"flex",gap:14,textAlign:"center"}}>{[{l:"عملاء جدد",v:myC.filter(c=>c.createdAt?.startsWith(TODAY)).length},{l:"مهام مكتملة",v:myT.filter(t=>t.status==="done").length}].map((s,i)=>(<div key={i}><div style={{fontSize:20,fontWeight:800,color:"var(--p)"}}>{s.v}</div><div style={{fontSize:11,color:"var(--mut)"}}>{s.l}</div></div>))}</div>
+      </div>
+    </div>
+  );
+}
+
+function SimplePortal({title,subtitle,icon,color,store,cu}){
+  const myTasks=store.tasks.filter(t=>t.to===cu.id);const [upSt,setUpSt]=useState(null);
+  const handleUpload=e=>{const f=e.target.files[0];if(!f)return;setUpSt(`جاري رفع: ${f.name}...`);setTimeout(()=>setUpSt(`✓ تم رفع ${f.name}`),1200);};
+  return(
+    <div>
+      <div className="ph"><div style={{display:"flex",alignItems:"center",gap:10}}><div style={{width:42,height:42,borderRadius:12,background:color,display:"flex",alignItems:"center",justifyContent:"center",color:"#fff"}}><Ic n={icon} s={20}/></div><div><div className="pt">{title}</div><div className="ps">{subtitle}</div></div></div></div>
+      <div className="sg">{[{l:"معلقة",v:myTasks.filter(t=>t.status==="pending").length,c:"#D97706"},{l:"جارية",v:myTasks.filter(t=>t.status==="in_progress").length,c:"#2563EB"},{l:"مكتملة",v:myTasks.filter(t=>t.status==="done").length,c:"#059669"},{l:"الإجمالي",v:myTasks.length,c:color}].map((s,i)=>(<div key={i} className="sc"><div style={{fontSize:22,fontWeight:800,color:s.c}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>))}</div>
+      <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:16}}>
+        <div className="card"><div className="ch"><span className="ct">مهامي</span></div>
+          {myTasks.length===0?<div style={{padding:32,textAlign:"center",color:"var(--mut)"}}>لا توجد مهام مسندة إليك</div>:
+          <div className="tw"><table><thead><tr>{["المهمة","الأولوية","الحالة","الموعد"].map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{myTasks.map(t=><tr key={t.id}><td><div style={{fontWeight:600,fontSize:12.5}}>{t.title}</div><div style={{fontSize:11.5,color:"var(--fnt)"}}>{t.desc}</div></td><td><span className={`b b${t.priority[0]}`}>{t.priority==="urgent"?"عاجل":t.priority==="high"?"مرتفع":"متوسط"}</span></td><td><span className={`b b${t.status[0]}`}>{t.status==="done"?"مكتمل":t.status==="in_progress"?"جاري":"معلق"}</span></td><td style={{fontSize:12}}>{fmtD(t.due)}</td></tr>)}</tbody></table></div>}
+        </div>
+        <div className="card"><div className="ch"><span className="ct">رفع ملفات</span></div><div className="cb"><label className="uz"><Ic n="upload" s={20}/><div style={{fontSize:13,fontWeight:600}}>رفع ملف</div><input type="file" style={{display:"none"}} onChange={handleUpload} multiple/></label>{upSt&&<div style={{marginTop:10,padding:"8px 12px",background:"#DCFCE7",color:"#059669",borderRadius:8,fontSize:12.5,textAlign:"center"}}>{upSt}</div>}</div></div>
+      </div>
+    </div>
+  );
+}
+
+function ApprovalsPage({store,update}){
+  const pending=store.users.filter(u=>u.status==="pending");
+  const decide=(id,status)=>{const users=store.users.map(u=>u.id===id?{...u,status}:u);DB.users=users;update({users});};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">موافقات الحسابات</div><div className="ps">{pending.length} طلب معلق</div></div></div>
+      {pending.length===0?<div className="card"><div style={{padding:40,textAlign:"center",color:"var(--mut)"}}>لا توجد طلبات معلقة ✅</div></div>:
+      <div style={{display:"flex",flexDirection:"column",gap:11}}>{pending.map(u=>(
+        <div key={u.id} className="card" style={{padding:0}}><div style={{padding:"14px 18px",display:"flex",alignItems:"center",gap:12}}>
+          <div style={{width:40,height:40,borderRadius:12,background:RM[u.role]?.bg||"#EFF6FF",color:RM[u.role]?.c||"var(--p)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:16,flexShrink:0}}>{u.name[0]}</div>
+          <div style={{flex:1}}><div style={{fontWeight:700,fontSize:13}}>{u.name}</div><div style={{fontSize:12,color:"var(--mut)"}}>{u.phone} • {u.email} • {RM[u.role]?.lbl}</div></div>
+          <div style={{display:"flex",gap:7}}><button className="btn bsm bok" onClick={()=>decide(u.id,"approved")}><Ic n="check" s={13}/> موافقة</button><button className="btn bsm bd" onClick={()=>decide(u.id,"rejected")}><Ic n="x" s={13}/> رفض</button></div>
+        </div></div>
+      ))}</div>}
+    </div>
+  );
+}
+
+function TeamPage({store,setDetail,setTab}){
+  const approved=store.users.filter(u=>u.status==="approved");
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">الفريق</div><div className="ps">{approved.length} موظف</div></div></div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(230px,1fr))",gap:12}}>
+        {approved.map(u=>{const ts=store.tasks.filter(t=>t.to===u.id);const done=ts.filter(t=>t.status==="done").length;const pct=ts.length?Math.round((done/ts.length)*100):0;return(
+          <div key={u.id} className="card" style={{padding:16,cursor:"pointer"}} onClick={()=>{setDetail({type:"user",data:u});setTab("user_detail");}}>
+            <div style={{display:"flex",gap:11,marginBottom:12}}>
+              <div style={{width:40,height:40,borderRadius:11,background:RM[u.role]?.bg||"#EFF6FF",color:RM[u.role]?.c||"var(--p)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:16,flexShrink:0,overflow:"hidden"}}>{u.avatar?<img src={u.avatar} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:u.name[0]}</div>
+              <div><div style={{fontWeight:700,fontSize:13}}>{u.name}</div><div style={{fontSize:12,color:"var(--mut)"}}>{RM[u.role]?.lbl}</div></div>
+            </div>
+            <div style={{marginBottom:5,display:"flex",justifyContent:"space-between",fontSize:12}}><span style={{color:"var(--mut)"}}>إنجاز المهام</span><span style={{fontWeight:700}}>{pct}%</span></div>
+            <div className="pb" style={{marginBottom:11}}><div className="pf" style={{width:`${pct}%`,background:pct>70?"#059669":pct>40?"#D97706":"#DC2626"}}/></div>
+            <div style={{display:"flex",gap:7}}>{[{l:"مهام",v:ts.length},{l:"مكتملة",v:done},{l:"عملاء",v:store.clients.filter(c=>c.assignedTo===u.id).length}].map((s,i)=>(<div key={i} style={{flex:1,textAlign:"center",background:"var(--bg)",borderRadius:7,padding:"4px 2px"}}><div style={{fontSize:13,fontWeight:700}}>{s.v}</div><div style={{fontSize:10,color:"var(--fnt)"}}>{s.l}</div></div>))}</div>
+          </div>
+        );})}
+      </div>
+    </div>
+  );
+}
+
+function MessagesPage({store,cu,update}){
+  const [selUser,setSU]=useState(null);const [msg,setMsg]=useState("");
+  const contacts=store.users.filter(u=>u.id!==cu.id&&u.status==="approved");
+  const all=store.messages||[];
+  const thread=selUser?[...all.filter(m=>(m.from===cu.id&&m.to===selUser.id)||(m.from===selUser.id&&m.to===cu.id))].sort((a,b)=>new Date(a.time)-new Date(b.time)):[];
+  const send=()=>{if(!msg.trim()||!selUser)return;const nm={id:gid("msg"),from:cu.id,to:selUser.id,text:msg,time:NOW(),read:false};DB.messages.push(nm);update({messages:[...all,nm]});setMsg("");};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">الرسائل الداخلية</div></div></div>
+      <div style={{display:"grid",gridTemplateColumns:"220px 1fr",gap:14,height:500}}>
+        <div className="card" style={{overflow:"hidden",display:"flex",flexDirection:"column"}}>
+          <div style={{padding:"10px 13px",borderBottom:"1px solid var(--brd)",fontWeight:700,fontSize:12.5}}>المحادثات</div>
+          <div style={{flex:1,overflowY:"auto"}}>{contacts.map(u=>{const last=[...all.filter(m=>(m.from===u.id&&m.to===cu.id)||(m.from===cu.id&&m.to===u.id))].sort((a,b)=>new Date(b.time)-new Date(a.time))[0];const unr=all.filter(m=>m.from===u.id&&m.to===cu.id&&!m.read).length;return(
+            <div key={u.id} style={{padding:"9px 13px",borderBottom:"1px solid var(--brd)",cursor:"pointer",background:selUser?.id===u.id?"var(--bg)":"transparent",display:"flex",gap:8,alignItems:"center"}} onClick={()=>setSU(u)}>
+              <div style={{width:30,height:30,borderRadius:9,background:RM[u.role]?.bg||"#EFF6FF",color:RM[u.role]?.c||"var(--p)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:12,flexShrink:0}}>{u.name[0]}</div>
+              <div style={{flex:1,overflow:"hidden"}}><div style={{fontWeight:600,fontSize:12.5}}>{u.name}</div><div style={{fontSize:11,color:"var(--fnt)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{last?.text||"لا رسائل"}</div></div>
+              {unr>0&&<span style={{width:17,height:17,borderRadius:"50%",background:"var(--p)",color:"#fff",fontSize:10,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center"}}>{unr}</span>}
+            </div>
+          );})}</div>
+        </div>
+        <div className="card" style={{display:"flex",flexDirection:"column",overflow:"hidden"}}>
+          {!selUser?<div style={{margin:"auto",textAlign:"center",color:"var(--mut)",padding:40}}><div style={{width:50,height:50,background:"var(--bg)",borderRadius:14,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 12px"}}><Ic n="msg" s={22}/></div>اختر محادثة</div>:<>
+            <div style={{padding:"10px 14px",borderBottom:"1px solid var(--brd)",fontWeight:700,fontSize:12.5,display:"flex",alignItems:"center",gap:7}}><div style={{width:26,height:26,borderRadius:7,background:RM[selUser.role]?.bg,color:RM[selUser.role]?.c,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:12}}>{selUser.name[0]}</div>{selUser.name}</div>
+            <div className="msgt" style={{flex:1}}>{thread.map((m,i)=>(<div key={i} className={`msgi ${m.from===cu.id?"me":""}`}><div style={{width:24,height:24,borderRadius:6,background:m.from===cu.id?"var(--p)":"var(--bg)",color:m.from===cu.id?"#fff":"var(--txt)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:10,flexShrink:0}}>{store.users.find(u=>u.id===m.from)?.name?.[0]||"?"}</div><div><div className={`msb ${m.from===cu.id?"me":"ot"}`}>{m.text}</div><div style={{fontSize:10,color:"var(--fnt)",marginTop:1}}>{fmtT(m.time)}</div></div></div>))}{thread.length===0&&<div style={{padding:24,textAlign:"center",color:"var(--mut)",fontSize:12.5}}>ابدأ المحادثة...</div>}</div>
+            <div style={{padding:"9px 13px",borderTop:"1px solid var(--brd)",display:"flex",gap:7}}><input className="fi" style={{flex:1}} placeholder={`رسالة لـ ${selUser.name}...`} value={msg} onChange={e=>setMsg(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()}/><button className="btn bp" onClick={send}><Ic n="send" s={13}/></button></div>
+          </>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VisitsPage({store,cu,update}){
+  const [showAdd,setShowAdd]=useState(false);const [form,setForm]=useState({clientId:"",salesId:cu.id,date:TODAY,signed:false,notes:""});
+  const isDir=cu.role==="director";const visits=isDir?store.visits:store.visits.filter(v=>v.salesId===cu.id);
+  const save=()=>{if(!form.clientId)return;const client=store.clients.find(c=>c.id===form.clientId);const nv={...form,id:gid("v"),clientName:client?.name||"",createdAt:NOW()};const vs=[...store.visits,nv];DB.visits=vs;const clients=store.clients.map(c=>c.id===form.clientId?{...c,visited:true,...(form.signed?{signed:true}:{})}:c);DB.clients=clients;update({visits:vs,clients});setShowAdd(false);setForm({clientId:"",salesId:cu.id,date:TODAY,signed:false,notes:""});};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">زيارات المكتب</div><div className="ps">{visits.length} زيارة</div></div><button className="btn bp" onClick={()=>setShowAdd(true)}><Ic n="plus" s={14}/> تسجيل زيارة</button></div>
+      <div className="sg" style={{gridTemplateColumns:"repeat(3,1fr)"}}>{[{l:"إجمالي الزيارات",v:visits.length,c:"#0A3D62"},{l:"اليوم",v:visits.filter(v=>v.date===TODAY).length,c:"#7C3AED"},{l:"توقيع عقود",v:visits.filter(v=>v.signed).length,c:"#059669"}].map((s,i)=>(<div key={i} className="sc"><div style={{fontSize:22,fontWeight:800,color:s.c}}>{s.v}</div><div style={{fontSize:12,color:"var(--mut)"}}>{s.l}</div></div>))}</div>
+      <div className="card"><div className="tw"><table><thead><tr>{["العميل","السيلز","التاريخ","توقيع عقد","ملاحظات"].map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{visits.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(v=>{const sales=store.users.find(u=>u.id===v.salesId);return(<tr key={v.id}><td style={{fontWeight:600}}>{v.clientName}</td><td style={{fontSize:12}}>{sales?.name||"—"}</td><td style={{fontSize:12}}>{fmtD(v.date)}</td><td><span className={`b ${v.signed?"bav":"brj"}`}>{v.signed?"✓ نعم":"✗ لا"}</span></td><td style={{fontSize:12,color:"var(--mut)"}}>{v.notes||"—"}</td></tr>);})}</tbody></table></div></div>
+      {showAdd&&(<div className="ov" onClick={e=>e.target===e.currentTarget&&setShowAdd(false)}><div className="modal" style={{maxWidth:420}}>
+        <div className="mh"><span className="mt">تسجيل زيارة</span><button className="btn bs bsm bic" onClick={()=>setShowAdd(false)}><Ic n="x" s={14}/></button></div>
+        <div className="mb">
+          <div className="fg"><label className="fl">العميل</label><select className="fi fsel" value={form.clientId} onChange={e=>setForm({...form,clientId:e.target.value})}><option value="">اختر</option>{store.clients.map(c=><option key={c.id} value={c.id}>{c.name} — {c.phone}</option>)}</select></div>
+          {isDir&&<div className="fg"><label className="fl">السيلز</label><select className="fi fsel" value={form.salesId} onChange={e=>setForm({...form,salesId:e.target.value})}>{store.users.filter(u=>u.role==="sales"&&u.status==="approved").map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></div>}
+          <div className="fg2"><div className="fg"><label className="fl">التاريخ</label><input className="fi" type="date" value={form.date} onChange={e=>setForm({...form,date:e.target.value})}/></div><div className="fg"><label className="fl">توقيع عقد؟</label><select className="fi fsel" value={form.signed?"y":"n"} onChange={e=>setForm({...form,signed:e.target.value==="y"})}><option value="n">لا</option><option value="y">نعم</option></select></div></div>
+          <div className="fg"><label className="fl">ملاحظات</label><textarea className="fi" rows={2} value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/></div>
+        </div>
+        <div className="mf"><button className="btn bs" onClick={()=>setShowAdd(false)}>إلغاء</button><button className="btn bp" onClick={save}><Ic n="check" s={13}/> تسجيل</button></div>
+      </div></div>)}
+    </div>
+  );
+}
+
+function StoragePage({store,cu,update}){
+  const [upSt,setUpSt]=useState(null);
+  const handleUpload=e=>{const f=e.target.files[0];if(!f)return;setUpSt(`جاري رفع: ${f.name}...`);setTimeout(()=>{const nf={id:gid("f"),name:f.name,size:`${(f.size/1048576).toFixed(1)} MB`,type:f.type.includes("image")?"image":f.type.includes("video")?"video":"document",date:NOW(),by:cu.id,linkedTo:"",status:"pending",folder:"عام"};DB.files.push(nf);update({files:[...store.files,nf]});setUpSt(`✓ تم رفع ${f.name}`);},1000);};
+  const typeC={image:"#7C3AED",video:"#DC2626",document:"#0A3D62"};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">مساحة التخزين</div><div className="ps">{store.files.length} ملف</div></div><label className="btn bp" style={{cursor:"pointer"}}><Ic n="upload" s={14}/> رفع ملف<input type="file" style={{display:"none"}} onChange={handleUpload} multiple/></label></div>
+      {upSt&&<div style={{background:"#DCFCE7",color:"#059669",padding:"9px 14px",borderRadius:9,marginBottom:13,fontSize:12.5}}>{upSt}</div>}
+      <div className="sg" style={{gridTemplateColumns:"repeat(4,1fr)"}}>{[{l:"إجمالي الملفات",v:store.files.length,c:"#0A3D62"},{l:"صور",v:store.files.filter(f=>f.type==="image").length,c:"#7C3AED"},{l:"فيديوهات",v:store.files.filter(f=>f.type==="video").length,c:"#DC2626"},{l:"مساحة",v:`${store.files.reduce((s,f)=>s+parseFloat(f.size),0).toFixed(0)} MB`,c:"#D97706"}].map((s,i)=>(<div key={i} className="sc"><div style={{fontSize:20,fontWeight:800,color:s.c}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>))}</div>
+      <div className="card"><div className="tw"><table><thead><tr>{["الملف","الحجم","رفع بواسطة","التاريخ","الحالة"].map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{store.files.map(f=>(<tr key={f.id}><td><div style={{display:"flex",gap:9,alignItems:"center"}}><div style={{width:32,height:32,borderRadius:9,background:(typeC[f.type]||"#0A3D62")+"18",color:typeC[f.type]||"#0A3D62",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Ic n={f.type==="image"?"cam":f.type==="video"?"video":"file"} s={14}/></div><span style={{fontWeight:600,fontSize:12.5}}>{f.name}</span></div></td><td style={{fontSize:12}}>{f.size}</td><td style={{fontSize:12}}>{store.users.find(u=>u.id===f.by)?.name||"—"}</td><td style={{fontSize:12}}>{fmtD(f.date)}</td><td><span className={`b ${f.status==="approved"?"bav":"bpd"}`}>{f.status==="approved"?"موافق":"قيد المراجعة"}</span></td></tr>))}</tbody></table></div></div>
+    </div>
+  );
+}
+
+function ProfilePage({cu,store,update,setCurrentUser}){
+  const [form,setForm]=useState({name:cu.name,phone:cu.phone||"",email:cu.email||"",dept:cu.dept||""});
+  const [pwForm,setPwForm]=useState({current:"",newPw:"",confirm:""});const [av,setAv]=useState(cu.avatar);const [saved,setSaved]=useState(false);const [pwErr,setPwErr]=useState("");
+  const handleAv=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>setAv(ev.target.result);r.readAsDataURL(f);};
+  const handleSave=()=>{const updated={...cu,...form,avatar:av};const idx=DB.users.findIndex(u=>u.id===cu.id);if(idx!==-1)DB.users[idx]=updated;update({users:[...store.users.map(u=>u.id===cu.id?updated:u)]});setCurrentUser(updated);setSaved(true);setTimeout(()=>setSaved(false),2000);};
+  const handlePw=()=>{setPwErr("");const user=DB.users.find(u=>u.id===cu.id);if(user?.pw!==pwForm.current){setPwErr("كلمة المرور الحالية غير صحيحة");return;}if(pwForm.newPw!==pwForm.confirm){setPwErr("كلمات المرور غير متطابقة");return;}if(pwForm.newPw.length<6){setPwErr("6 أحرف على الأقل");return;}const idx=DB.users.findIndex(u=>u.id===cu.id);if(idx!==-1)DB.users[idx].pw=pwForm.newPw;setPwForm({current:"",newPw:"",confirm:""});alert("تم تغيير كلمة المرور!");};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">الملف الشخصي</div></div></div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18}}>
+        <div className="card"><div className="ch"><span className="ct">المعلومات الشخصية</span></div><div className="cb" style={{display:"flex",flexDirection:"column",gap:13}}>
+          <div style={{display:"flex",gap:14,alignItems:"center",marginBottom:4}}>
+            <label style={{position:"relative",width:62,height:62,cursor:"pointer"}}>
+              <div style={{width:62,height:62,borderRadius:16,background:"var(--bg)",display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",border:"2px dashed var(--brd)"}}>{av?<img src={av} alt="" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:14}}/>:<Ic n="user" s={22}/>}</div>
+              <input type="file" accept="image/*" style={{display:"none"}} onChange={handleAv}/>
+            </label>
+            <div><div style={{fontWeight:700,fontSize:15}}>{cu.name}</div><div style={{fontSize:13,color:"var(--mut)"}}>{RM[cu.role]?.lbl}</div></div>
+          </div>
+          <div className="fg"><label className="fl">الاسم الكامل</label><input className="fi" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
+          <div className="fg"><label className="fl">رقم الهاتف</label><input className="fi" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></div>
+          <div className="fg"><label className="fl">البريد الإلكتروني</label><input className="fi" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div>
+          <div className="fg"><label className="fl">القسم</label><input className="fi" value={form.dept} onChange={e=>setForm({...form,dept:e.target.value})}/></div>
+          <button className="btn bp" onClick={handleSave}>{saved?"✓ تم الحفظ":"حفظ التغييرات"}</button>
+        </div></div>
+        <div className="card"><div className="ch"><span className="ct">تغيير كلمة المرور</span></div><div className="cb" style={{display:"flex",flexDirection:"column",gap:12}}>
+          {pwErr&&<div style={{background:"#FEE2E2",color:"#DC2626",padding:"9px 13px",borderRadius:9,fontSize:13}}>{pwErr}</div>}
+          <div className="fg"><label className="fl">كلمة المرور الحالية</label><input className="fi" type="password" value={pwForm.current} onChange={e=>setPwForm({...pwForm,current:e.target.value})}/></div>
+          <div className="fg"><label className="fl">كلمة المرور الجديدة</label><input className="fi" type="password" value={pwForm.newPw} onChange={e=>setPwForm({...pwForm,newPw:e.target.value})}/></div>
+          <div className="fg"><label className="fl">تأكيد كلمة المرور</label><input className="fi" type="password" value={pwForm.confirm} onChange={e=>setPwForm({...pwForm,confirm:e.target.value})}/></div>
+          <button className="btn bp" onClick={handlePw}>تغيير كلمة المرور</button>
+        </div></div>
+      </div>
+    </div>
+  );
+}
+
+function SettingsPage({store,update}){
+  const [settings,setSettings]=useState({...store.settings});const [saved,setSaved]=useState(false);
+  const handleSave=()=>{DB.settings=settings;update({settings});setSaved(true);setTimeout(()=>setSaved(false),2000);};
+  const toggleDark=()=>{const dark=!settings.dark;setSettings({...settings,dark});DB.settings.dark=dark;update({settings:{...store.settings,dark}});document.documentElement.classList.toggle("dark",dark);};
+  return(
+    <div>
+      <div className="ph"><div><div className="pt">الإعدادات</div><div className="ps">تخصيص النظام</div></div><button className="btn bp" onClick={handleSave}>{saved?"✓ تم الحفظ":"حفظ التغييرات"}</button></div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18}}>
+        <div className="card"><div className="ch"><span className="ct">الشركة والهوية</span></div><div className="cb" style={{display:"flex",flexDirection:"column",gap:12}}>
+          <div className="fg"><label className="fl">اسم الشركة</label><input className="fi" value={settings.companyName} onChange={e=>setSettings({...settings,companyName:e.target.value})}/></div>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0"}}><span style={{fontSize:13,fontWeight:600}}>الوضع الداكن</span><button className="btn bs bsm" onClick={toggleDark}>{settings.dark?"تعطيل (فاتح)":"تفعيل (داكن)"}</button></div>
+        </div></div>
+        <div className="card"><div className="ch"><span className="ct">الأهداف الشهرية</span></div><div className="cb" style={{display:"flex",flexDirection:"column",gap:12}}>
+          <div className="fg"><label className="fl">هدف الليدز</label><input className="fi" type="number" value={settings.targets?.leads||200} onChange={e=>setSettings({...settings,targets:{...settings.targets,leads:+e.target.value}})}/></div>
+          <div className="fg"><label className="fl">هدف الصفقات</label><input className="fi" type="number" value={settings.targets?.deals||10} onChange={e=>setSettings({...settings,targets:{...settings.targets,deals:+e.target.value}})}/></div>
+          <div className="fg"><label className="fl">هدف الإيرادات (ج.م)</label><input className="fi" type="number" value={settings.targets?.revenue||10000000} onChange={e=>setSettings({...settings,targets:{...settings.targets,revenue:+e.target.value}})}/></div>
+        </div></div>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════ MAIN APP ═══════════════════════════ */
+function App(){
+  const {store,update}=useStore();
+  const [cu,setCU]=useState(null);const [tab,setTab]=useState("dashboard");const [detail,setDetail]=useState(null);
+  const [showNotif,setShowNotif]=useState(false);const [alertText,setAlertText]=useState(null);const notifRef=useRef(null);
+  useEffect(()=>{const h=e=>{if(!notifRef.current?.contains(e.target))setShowNotif(false);};document.addEventListener("mousedown",h);return()=>document.removeEventListener("mousedown",h);},[]);
+  const handleLogin=u=>{setCU(u);const m={director:"director",sales:"sales",marketing:"marketing",photographer:"photographer",designer:"designer",editor:"editor",reception:"reception",after_sales:"after_sales",data_entry:"data_entry"};setTab(m[u.role]||"dashboard");};
+  const handleLogout=()=>{setCU(null);setTab("dashboard");setDetail(null);};
+  const unread=cu?store.notifs.filter(n=>{if(!n.read){if(cu.role==="director")return true;if(cu.role==="marketing")return n.roles?.includes("marketing")||n.roles?.includes("director");return n.roles?.includes(cu.role);}return false;}).length:0;
+  if(!cu)return <Login onLogin={handleLogin}/>;
+  const props={store,cu,update,setDetail,setTab:t=>{setDetail(null);setTab(t);},setCurrentUser:setCU};
+  const renderPage=()=>{
+    if(tab==="client_detail"&&detail?.type==="client")return <ClientDetail {...props} client={detail.data} onBack={()=>{setTab("clients");setDetail(null);}}/>;
+    if(tab==="unit_detail"&&detail?.type==="unit")return <UnitDetail {...props} unit={detail.data} onBack={()=>{setTab("units");setDetail(null);}}/>;
+    if(tab==="user_detail"&&detail?.type==="user")return(
+      <div>
+        <div className="ph"><div style={{display:"flex",alignItems:"center",gap:10}}><button className="btn bs bic" onClick={()=>{setTab("team");setDetail(null);}}><Ic n="cr" s={17}/></button><div className="pt">{detail.data.name}</div></div></div>
+        <div className="card" style={{padding:22}}>
+          <div style={{display:"flex",gap:14,marginBottom:18}}><div style={{width:52,height:52,borderRadius:14,background:RM[detail.data.role]?.bg||"#EFF6FF",color:RM[detail.data.role]?.c||"#0A3D62",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:20}}>{detail.data.name[0]}</div><div><div style={{fontWeight:700,fontSize:17}}>{detail.data.name}</div><div style={{color:"var(--mut)",fontSize:13}}>{RM[detail.data.role]?.lbl} — {detail.data.dept||"—"}</div></div></div>
+          {[["الهاتف",detail.data.phone],["البريد",detail.data.email||"—"],["القسم",detail.data.dept||"—"],["العملاء",store.clients.filter(c=>c.assignedTo===detail.data.id).length],["المهام",store.tasks.filter(t=>t.to===detail.data.id).length],["المكتملة",store.tasks.filter(t=>t.to===detail.data.id&&t.status==="done").length]].map(([k,v])=>(<div key={k} style={{display:"flex",justifyContent:"space-between",padding:"8px 0",borderBottom:"1px solid var(--brd)"}}><span style={{fontSize:13,color:"var(--mut)",fontWeight:600}}>{k}</span><span style={{fontSize:13,fontWeight:700}}>{v}</span></div>))}
+        </div>
+      </div>
+    );
+    switch(tab){
+      case"dashboard":return <Dashboard {...props}/>;
+      case"director":return <DirectorPortal {...props} setAlertText={setAlertText}/>;
+      case"marketing":return <MarketingPortal {...props}/>;
+      case"sales":return <SalesPortal {...props}/>;
+      case"clients":case"my_clients":return <ClientsPage {...props}/>;
+      case"units":return <UnitsPage {...props}/>;
+      case"tasks":case"my_tasks":return <TasksPage {...props}/>;
+      case"approvals":return <ApprovalsPage {...props}/>;
+      case"team":return <TeamPage {...props}/>;
+      case"messages":return <MessagesPage {...props}/>;
+      case"visits":return <VisitsPage {...props}/>;
+      case"storage":return <StoragePage {...props}/>;
+      case"profile":return <ProfilePage {...props}/>;
+      case"settings":return <SettingsPage {...props}/>;
+      case"photographer":return <SimplePortal {...props} title="بوابة المصور" subtitle="إدارة مهام التصوير" icon="cam" color="#DC2626"/>;
+      case"designer":return <SimplePortal {...props} title="بوابة المصمم" subtitle="إدارة طلبات التصميم" icon="edit" color="#DB2777"/>;
+      case"editor":return <SimplePortal {...props} title="بوابة المونتير" subtitle="إدارة مهام المونتاج" icon="video" color="#D97706"/>;
+      case"reception":return <SimplePortal {...props} title="بوابة الاستقبال" subtitle="إدارة الزيارات والاستفسارات" icon="phone" color="#2563EB"/>;
+      case"after_sales":return <SimplePortal {...props} title="ما بعد البيع" subtitle="إدارة الشكاوى والخدمات" icon="act" color="#0891B2"/>;
+      case"data_entry":return <SimplePortal {...props} title="إدخال البيانات" subtitle="تحديث وإدارة البيانات" icon="file" color="#6B7280"/>;
+      case"campaigns":return(
+        <div>
+          <div className="ph"><div><div className="pt">الحملات الإعلانية</div></div></div>
+          <div className="sg">{[{l:"إجمالي الليدز",v:fmt(store.campaigns.reduce((s,c)=>s+c.leads,0)),c:"#7C3AED",ic:"trend"},{l:"مؤهلة",v:fmt(store.campaigns.reduce((s,c)=>s+c.qualified,0)),c:"#059669",ic:"target"},{l:"الإنفاق",v:fmt(store.campaigns.reduce((s,c)=>s+c.spent,0))+" ج",c:"#D97706",ic:"chart"},{l:"حملات نشطة",v:store.campaigns.filter(c=>c.status==="active").length,c:"#0A3D62",ic:"zap"}].map((s,i)=>(<div key={i} className="sc"><div className="si-ic" style={{background:s.c}}><Ic n={s.ic} s={16}/></div><div style={{fontSize:22,fontWeight:800}}>{s.v}</div><div style={{fontSize:11.5,color:"var(--mut)"}}>{s.l}</div></div>))}</div>
+          <div className="card"><div className="tw"><table><thead><tr>{["الحملة","المنصة","الليدز","مؤهلة","الإنفاق","تكلفة الليد","الحالة"].map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{store.campaigns.map(c=>(<tr key={c.id}><td style={{fontWeight:700}}>{c.name}</td><td style={{fontSize:12,textTransform:"capitalize"}}>{c.platform}</td><td style={{fontWeight:700}}>{fmt(c.leads)}</td><td>{fmt(c.qualified)}</td><td style={{fontSize:12}}>{fmt(c.spent)} ج.م</td><td style={{fontSize:12}}>{c.leads>0?fmt(Math.round(c.spent/c.leads)):"—"} ج.م</td><td><span className={`b ${c.status==="active"?"bav":"bpd"}`}>{c.status==="active"?"نشطة":"متوقفة"}</span></td></tr>))}</tbody></table></div></div>
+        </div>
+      );
+      case"ad_requests":return(
+        <div>
+          <div className="ph"><div><div className="pt">طلبات الحملات</div></div></div>
+          <div style={{display:"flex",flexDirection:"column",gap:11}}>
+            {store.adReqs.filter(r=>cu.role==="marketing"||cu.role==="director"||r.by===cu.id).map(r=>{
+              const unit=store.units.find(u=>u.id===r.unitId);const requester=store.users.find(u=>u.id===r.by);
+              const sL={pending:"قيد المراجعة",active:"نشطة",done:"مكتملة",rejected:"مرفوضة"};
+              return(<div key={r.id} className="card" style={{padding:"14px 18px"}}>
+                <div style={{display:"flex",gap:12,alignItems:"flex-start"}}>
+                  <div style={{width:40,height:40,borderRadius:10,background:"#EFF6FF",color:"var(--p)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Ic n="target" s={18}/></div>
+                  <div style={{flex:1}}><div style={{display:"flex",gap:7,alignItems:"center",marginBottom:4}}><span style={{fontWeight:700,fontSize:13}}>وحدة: {unit?.code||"—"}</span><span className={`b b${r.status[0]}`}>{sL[r.status]||r.status}</span></div><div style={{fontSize:12,color:"var(--mut)",marginBottom:4}}>بواسطة: {requester?.name} — {fmtD(r.createdAt)}</div>{r.msg&&<div style={{fontSize:12.5,marginBottom:4}}>{r.msg}</div>}<div style={{fontSize:12,color:"var(--mut)"}}>الميزانية: {fmt(r.budget)} ج.م — {r.platform}</div></div>
+                  {cu.role==="marketing"&&r.status==="pending"&&(<div style={{display:"flex",gap:6}}><button className="btn bsm bok" onClick={()=>{const adReqs=store.adReqs.map(ar=>ar.id===r.id?{...ar,status:"active"}:ar);DB.adReqs=adReqs;update({adReqs});}}>موافقة</button><button className="btn bsm bd" onClick={()=>{const adReqs=store.adReqs.map(ar=>ar.id===r.id?{...ar,status:"rejected"}:ar);DB.adReqs=adReqs;update({adReqs});}}>رفض</button></div>)}
+                </div>
+              </div>);
+            })}
+            {cu.role==="sales"&&(<button className="btn bp" onClick={()=>{const unitId=store.units.find(u=>u.status==="available")?.id||"";if(!unitId){alert("لا توجد وحدات متاحة");return;}const nr={id:gid("ar"),by:cu.id,unitId,msg:"أريد حملة لهذه الوحدة",status:"pending",budget:5000,platform:"facebook",createdAt:NOW(),mktNotes:"",salesNotes:""};const adReqs=[...store.adReqs,nr];DB.adReqs=adReqs;update({adReqs});alert("تم إرسال الطلب!");}}><Ic n="plus" s={14}/> طلب حملة جديدة</button>)}
+          </div>
+        </div>
+      );
+      default:return <div style={{textAlign:"center",padding:48,color:"var(--mut)"}}>هذه الصفحة قيد التطوير</div>;
+    }
+  };
+
+  return(
+    <div className="app">
+      <Sidebar tab={tab} setTab={t=>{setDetail(null);setTab(t);}} cu={cu} onLogout={handleLogout} store={store}/>
+      <div className="main">
+        <div className="tb">
+          <GSearch store={store} setTab={t=>setTab(t)} setDetail={setDetail}/>
+          <div className="tb-r">
+            <button className="tb-btn" onClick={()=>{const dark=document.documentElement.classList.toggle("dark");DB.settings.dark=dark;update({settings:{...store.settings,dark}});}}>🌙</button>
+            <div style={{position:"relative"}} ref={notifRef}>
+              <button className="tb-btn" onClick={()=>setShowNotif(!showNotif)}><Ic n="bell" s={19}/>{unread>0&&<span className="tb-dot"/>}</button>
+              {showNotif&&(<><div style={{position:"fixed",inset:0,zIndex:199}} onClick={()=>setShowNotif(false)}/><NotifPanel store={store} cu={cu} setTab={t=>{setTab(t);setShowNotif(false);}} onClose={()=>setShowNotif(false)} update={update}/></>)}
+            </div>
+            <div style={{width:1,height:26,background:"var(--brd)"}}/>
+            <div style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer",padding:"4px 8px",borderRadius:9}} onClick={()=>setTab("profile")}>
+              <div style={{textAlign:"right"}}><div style={{fontSize:13,fontWeight:700}}>{cu.name}</div><div style={{fontSize:10.5,color:"var(--fnt)"}}>{RM[cu.role]?.lbl}</div></div>
+              <div style={{width:30,height:30,borderRadius:9,background:"var(--p)",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:12,overflow:"hidden"}}>{cu.avatar?<img src={cu.avatar} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:cu.name[0]}</div>
+            </div>
+          </div>
+        </div>
+        <div className="page">{renderPage()}</div>
+      </div>
+      <ILChat cu={cu} store={store} alertText={alertText} setAlertText={setAlertText}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
